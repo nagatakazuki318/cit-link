@@ -4,7 +4,7 @@
   "name": "トップページ",
   "group": "ホーム",
   "what": "ログイン後に最初に見る画面",
-  "file": "screens/v/top-11.jpg",
+  "file": "screens/v/top-12.jpg",
   "versions": [
    {
     "v": 1,
@@ -81,6 +81,13 @@
     "at": "2026-12-01T09:45:00Z",
     "file": "screens/v/top-11.jpg",
     "what": "紹介タイルを「掲示板」「授業評価」「カレンダー」「研究室・教授」の4枚に戻した（撮影用のサンプルデータ入り。本番のデータではありません）"
+   },
+   {
+    "v": 12,
+    "label": "スライドショーを学生の写真に",
+    "at": "2026-12-01T10:00:00Z",
+    "file": "screens/v/top-12.jpg",
+    "what": "スライドショーの1枚目を、階段に座って話す学生の写真に（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -89,7 +96,7 @@
   "name": "トップページ（スマホ）",
   "group": "ホーム",
   "what": "スマホ幅（390px）で見たトップページ。新着情報と授業評価をすぐ下に移動。紹介タイルを低くし、絵文字を線のアイコンに（撮影用のサンプルデータ入り。本番のデータではありません）",
-  "file": "screens/v/top-phone-2.jpg",
+  "file": "screens/v/top-phone-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -104,6 +111,13 @@
     "at": "2026-12-01T09:30:00Z",
     "file": "screens/v/top-phone-2.jpg",
     "what": "スマホ幅（390px）。紹介タイルを2枚にした（撮影用のサンプルデータ入り。本番のデータではありません）"
+   },
+   {
+    "v": 3,
+    "label": "スライドショーを学生の写真に",
+    "at": "2026-12-01T10:00:00Z",
+    "file": "screens/v/top-phone-3.jpg",
+    "what": "スマホ幅（390px）。スライドショーの1枚目が学生の写真に（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -128,10 +142,18 @@
     "file": "screens/v/top-slideshow-3.jpg",
     "clip": "screens/v/top-3.mp4",
     "what": "角丸の枠の中で写真が切り替わり、ゆっくり寄る。下に切り替えと一時停止のボタン"
+   },
+   {
+    "v": 3,
+    "label": "スライドショーを学生の写真に",
+    "at": "2026-12-01T10:00:00Z",
+    "file": "screens/v/top-slideshow-4.jpg",
+    "what": "学生の写真2枚（階段で話す学生、ノートパソコンを囲む学生）とキャンパスの写真が、6秒ごとに切り替わる。写真はUnsplashの無料写真で、暗い部分を少し明るく調整",
+    "clip": "screens/v/top-4.mp4"
    }
   ],
-  "file": "screens/v/top-slideshow-3.jpg",
-  "clip": "screens/v/top-3.mp4"
+  "file": "screens/v/top-slideshow-4.jpg",
+  "clip": "screens/v/top-4.mp4"
  },
  {
   "id": "reviews",
