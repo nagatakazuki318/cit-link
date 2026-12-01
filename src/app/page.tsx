@@ -3,7 +3,7 @@ import RecentPosts from "../components/RecentPosts";
 import RecentReviews from "../components/RecentReviews";
 import HeroSlideshow from "../components/HeroSlideshow";
 
-// 「CIT LINKでできること」の大きなタイル。dark は黒いタイル。
+// 「CIT LINKでできること」の大きなタイル。dark は赤いタイル。
 const FEATURES = [
   { href: "/board", icon: "💬", title: "掲示板", text: "質問・アンケート・実験協力・メンバー募集を、学年を越えて。", cta: "掲示板を見る", dark: true },
   { href: "/reviews", icon: "📝", title: "授業評価", text: "先輩たちが残した、授業の難易度と負担。", cta: "授業評価を見る", dark: false },
@@ -13,7 +13,7 @@ const FEATURES = [
 
 // 「掲示板でできること」の横に流れるカード。bg はカードの色。
 const BOARD_USES = [
-  { icon: "💬", tag: "質問・相談", title: "わからないことは、\n先輩に聞こう。", text: "授業や大学生活について、先輩や同級生に質問できます。", bg: "from-[#ff6b6b] to-[#c0392b]" },
+  { icon: "💬", tag: "質問・相談", title: "わからないことは、\n先輩に聞こう。", text: "授業や大学生活について、先輩や同級生に質問できます。", bg: "from-[#f472b6] to-[#be185d]" },
   { icon: "📝", tag: "アンケート協力", title: "回答を、\n集めよう。", text: "授業や研究などのアンケートへの協力を募集できます。", bg: "from-[#f6c453] to-[#e08e0b]" },
   { icon: "🧪", tag: "実験協力", title: "実験の参加者を、\n見つけよう。", text: "認知科学などの実験に協力してくれる学生を募集できます。", bg: "from-[#34c38f] to-[#138a5e]" },
   { icon: "👥", tag: "メンバー募集", title: "仲間を、\n探そう。", text: "サークルやプロジェクトなどのメンバーを募集できます。", bg: "from-[#4aa3ff] to-[#1f5fbf]" },
@@ -65,17 +65,17 @@ export default function Home() {
       </section>
 
 
-      {/* CIT LINKでできること：黒と灰色の大きなタイルを交互に */}
+      {/* CIT LINKでできること：赤と灰色の大きなタイルを交互に */}
       <section className="bg-white px-3 pb-3">
         <div className="grid gap-3 md:grid-cols-2">
           {FEATURES.map((f) => (
             <Link
               key={f.href}
               href={f.href}
-              className={`group flex min-h-[460px] flex-col items-center overflow-hidden px-8 pt-14 text-center md:min-h-[580px] ${f.dark ? "bg-black text-white" : "bg-mist text-ink"}`}
+              className={`group flex min-h-[460px] flex-col items-center overflow-hidden px-8 pt-14 text-center md:min-h-[580px] ${f.dark ? "bg-gradient-to-br from-action to-brand-deep text-white" : "bg-mist text-ink"}`}
             >
               <h2 className="headline mb-3 text-4xl md:text-5xl">{f.title}</h2>
-              <p className={`mb-5 max-w-md text-lg md:text-xl ${f.dark ? "text-white/70" : "text-subtle"}`}>{f.text}</p>
+              <p className={`mb-5 max-w-md text-lg md:text-xl ${f.dark ? "text-white/80" : "text-subtle"}`}>{f.text}</p>
               <span className={`text-[17px] ${f.dark ? "text-link-on-dark" : "text-action"} group-hover:underline`}>
                 {f.cta} ›
               </span>
@@ -88,8 +88,8 @@ export default function Home() {
       </section>
 
 
-      {/* 掲示板でできること：黒い背景に、横に流れる色つきのカード */}
-      <section className="bg-black py-24 text-white">
+      {/* 掲示板でできること：赤い背景に、横に流れる色つきのカード */}
+      <section className="bg-gradient-to-br from-action via-[#8f383c] to-brand-deep py-24 text-white">
 
         <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
           <h2 className="headline text-4xl md:text-6xl">

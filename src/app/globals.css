@@ -7,7 +7,8 @@
   --color-mist: #f5f5f7;     /* 薄いグレーの背景 */
   --color-action: #a94448;   /* 指し色：ボタン、リンク、選択中の表示 */
   --color-action-dark: #8f383c;
-  --color-link-on-dark: #ff8a8f; /* 黒背景の上のリンク */
+  --color-brand-deep: #6e2326; /* 赤い背景のグラデーションの濃い側 */
+  --color-link-on-dark: #ffe3e4; /* 赤い背景の上のリンク */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", var(--font-geist-sans), sans-serif;
 }
 
