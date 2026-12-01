@@ -64,7 +64,7 @@ export default function RecentPosts() {
   };
 
   if (loading) {
-    return <p className="py-8 text-center text-gray-500">新着情報を読み込み中...</p>;
+    return <p className="py-8 text-center text-subtle">新着情報を読み込み中...</p>;
   }
 
   if (error) {
@@ -73,14 +73,14 @@ export default function RecentPosts() {
 
   if (recentThreads.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed bg-gray-50 p-8 text-center">
+      <div className="rounded-3xl bg-white p-10 text-center">
         <p className="font-bold">まだ投稿はありません</p>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-subtle">
           最初の投稿をしてみましょう！
         </p>
         <Link
           href="/board/new"
-          className="mt-4 inline-block rounded-lg bg-[#a94448] px-5 py-2 text-white hover:bg-[#963f43]"
+          className="mt-5 inline-block rounded-full bg-action px-6 py-2.5 text-white hover:bg-action-dark"
         >
           ＋ 投稿する
         </Link>
@@ -94,27 +94,27 @@ export default function RecentPosts() {
         <Link
           key={thread.id}
           href="/board"
-          className="rounded-xl border border-gray-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
+          className="rounded-3xl bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-[#a94448]">
+            <span className="rounded-full bg-action/10 px-3 py-1 text-xs font-medium text-action">
               {thread.category}
             </span>
 
-            <time className="text-xs text-gray-400">
+            <time className="text-xs text-subtle">
               {formatDate(thread.updatedAt)}
             </time>
           </div>
 
-          <h3 className="mb-3 line-clamp-2 font-bold">
+          <h3 className="mb-3 line-clamp-2 text-lg font-semibold tracking-tight">
             {thread.title}
           </h3>
 
-          <p className="line-clamp-3 text-sm leading-relaxed text-gray-600">
+          <p className="line-clamp-3 text-sm leading-relaxed text-ink/70">
             {thread.posts[0]?.body || "投稿内容はありません。"}
           </p>
 
-          <div className="mt-4 flex justify-between border-t pt-3 text-xs text-gray-400">
+          <div className="mt-5 flex justify-between border-t border-black/5 pt-4 text-xs text-subtle">
             <span>{thread.posts[0]?.name || "投稿者"}</span>
             <span>{Math.max(0, thread.posts.length - 1)} 件の返信</span>
           </div>

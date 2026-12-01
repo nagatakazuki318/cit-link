@@ -36,7 +36,7 @@
   "name": "授業評価",
   "group": "授業評価",
   "what": "授業評価の一覧",
-  "file": "screens/v/reviews-2.jpg",
+  "file": "screens/v/reviews-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -50,6 +50,13 @@
     "file": "screens/v/reviews-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/reviews-3.jpg",
+    "what": "灰色の背景に白い角丸カードの一覧、青い投稿ボタン、「参考になった」も青に"
    }
   ]
  },
@@ -58,7 +65,7 @@
   "name": "掲示板",
   "group": "掲示板",
   "what": "スレッド一覧とカテゴリ",
-  "file": "screens/v/board-2.jpg",
+  "file": "screens/v/board-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -72,6 +79,13 @@
     "file": "screens/v/board-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/board-3.jpg",
+    "what": "灰色の背景、黒い選択中カテゴリ、白い角丸カード、青いボタン"
    }
   ]
  },
@@ -80,7 +94,7 @@
   "name": "スレッド作成",
   "group": "掲示板",
   "what": "新しいスレッドを立てるフォーム",
-  "file": "screens/v/board-new-2.jpg",
+  "file": "screens/v/board-new-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -94,6 +108,13 @@
     "file": "screens/v/board-new-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/board-new-3.jpg",
+    "what": "入力欄を灰色の角丸に、送信ボタンを青い丸ボタンに"
    }
   ]
  },
@@ -102,7 +123,7 @@
   "name": "イベントカレンダー",
   "group": "カレンダー",
   "what": "月ごとのイベント予定",
-  "file": "screens/v/calendar-2.jpg",
+  "file": "screens/v/calendar-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -116,6 +137,13 @@
     "file": "screens/v/calendar-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/calendar-3.jpg",
+    "what": "月ごとの白い角丸カード、選択中・今日の日付を青い丸に"
    }
   ]
  },
@@ -124,7 +152,7 @@
   "name": "研究室一覧",
   "group": "研究室",
   "what": "認知情報科学科の研究室紹介",
-  "file": "screens/v/labs-2.jpg",
+  "file": "screens/v/labs-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -138,6 +166,13 @@
     "file": "screens/v/labs-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/labs-3.jpg",
+    "what": "大きな見出し、白い角丸カード、キーワードを青い丸タグに、赤い帯をなくした"
    }
   ]
  },
@@ -146,7 +181,7 @@
   "name": "リンク集",
   "group": "リンク",
   "what": "学内サービスへのリンク",
-  "file": "screens/v/links-2.jpg",
+  "file": "screens/v/links-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -160,6 +195,13 @@
     "file": "screens/v/links-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/links-3.jpg",
+    "what": "灰色の背景に、iPhoneの設定画面のような白いリスト"
    }
   ]
  },
@@ -168,7 +210,7 @@
   "name": "ログイン",
   "group": "ログイン",
   "what": "Googleアカウントでのログインと利用規約",
-  "file": "screens/v/login-2.jpg",
+  "file": "screens/v/login-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -182,6 +224,13 @@
     "file": "screens/v/login-2.jpg",
     "label": "文字の書体だけ変更",
     "what": "ログイン画面にはヘッダーとフッターがないため、変わったのは全体の書体だけ"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/login-3.jpg",
+    "what": "白い角丸カードの中央寄せ、青いログインボタン"
    }
   ]
  },
@@ -190,7 +239,7 @@
   "name": "設定",
   "group": "設定",
   "what": "設定のトップ",
-  "file": "screens/v/settings-2.jpg",
+  "file": "screens/v/settings-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -204,6 +253,13 @@
     "file": "screens/v/settings-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/settings-3.jpg",
+    "what": "大きな見出し、黒い選択中メニュー、白い角丸のパネル"
    }
   ]
  },
@@ -212,7 +268,7 @@
   "name": "プロフィール設定",
   "group": "設定",
   "what": "プロフィールの編集",
-  "file": "screens/v/settings-profile-2.jpg",
+  "file": "screens/v/settings-profile-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -226,6 +282,13 @@
     "file": "screens/v/settings-profile-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/settings-profile-3.jpg",
+    "what": "保存ボタンを青い丸ボタンに"
    }
   ]
  },
@@ -234,7 +297,7 @@
   "name": "アカウント設定",
   "group": "設定",
   "what": "メールアドレスとログアウト",
-  "file": "screens/v/settings-account-2.jpg",
+  "file": "screens/v/settings-account-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -248,6 +311,13 @@
     "file": "screens/v/settings-account-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/settings-account-3.jpg",
+    "what": "ログアウトを赤文字の丸ボタンに"
    }
   ]
  },
@@ -256,7 +326,7 @@
   "name": "環境設定・通知",
   "group": "設定",
   "what": "通知やダークモードの設定",
-  "file": "screens/v/settings-preferences-2.jpg",
+  "file": "screens/v/settings-preferences-3.jpg",
   "versions": [
    {
     "v": 1,
@@ -270,6 +340,13 @@
     "file": "screens/v/settings-preferences-2.jpg",
     "label": "ヘッダーとフッターをApple風に",
     "what": "すりガラスのヘッダーと、灰色の背景に3列のリンクが並ぶフッターに変更（ページ本体はそのまま）"
+   },
+   {
+    "v": 3,
+    "label": "中身もApple風に",
+    "at": "2026-12-01T04:10:00Z",
+    "file": "screens/v/settings-preferences-3.jpg",
+    "what": "チェックボックスを青に"
    }
   ]
  }

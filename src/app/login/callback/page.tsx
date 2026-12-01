@@ -56,14 +56,14 @@ export default function LoginCallbackPage() {
   }, [router]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
+    <main className="min-h-screen bg-mist text-ink flex items-center justify-center px-6">
       <div className="max-w-md text-center">
         {errorMsg ? (
           <>
             <p role="alert" className="text-red-600 mb-4">
               {errorMsg}
             </p>
-            <Link href="/login" className="underline">
+            <Link href="/login" className="text-action hover:underline">
               ログイン画面へ戻る
             </Link>
           </>

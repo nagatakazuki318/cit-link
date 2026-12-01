@@ -82,15 +82,15 @@ const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
 
 // カレンダーの色
 const COLORS = {
-  accent: "#c46b70",
-  event: "#dbeafe",
-  background: "#ffffff",
-  text: "#1e293b",
-  muted: "#64748b",
-  border: "#e2e8f0",
-  normal: "#334155",
-  sunday: "#dc2626",
-  saturday: "#2563eb",
+  accent: "#0071e3",
+  event: "#e8f1fd",
+  background: "#f5f5f7",
+  text: "#1d1d1f",
+  muted: "#6e6e73",
+  border: "rgba(0,0,0,0.06)",
+  normal: "#1d1d1f",
+  sunday: "#d70015",
+  saturday: "#0066cc",
 };
 
 export default function CalendarPage() {
@@ -99,29 +99,26 @@ export default function CalendarPage() {
   const styles: Record<string, CSSProperties> = {
     page: {
       minHeight: "100vh",
-      padding: "32px 20px",
+      padding: "64px 20px 96px",
       background: COLORS.background,
       color: COLORS.text,
-      fontFamily: "Arial, sans-serif",
     },
     container: {
       maxWidth: "1200px",
       margin: "0 auto",
     },
     header: {
-      marginBottom: "24px",
+      marginBottom: "40px",
     },
     monthGrid: {
       display: "grid",
       gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-      gap: "18px",
+      gap: "16px",
     },
     card: {
       background: "#ffffff",
-      border: `1px solid ${COLORS.border}`,
-      borderRadius: "12px",
-      padding: "16px",
-      boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+      borderRadius: "24px",
+      padding: "24px 20px",
     },
     daysGrid: {
       display: "grid",
@@ -133,16 +130,15 @@ export default function CalendarPage() {
       width: "100%",
       height: "34px",
       border: "1px solid transparent",
-      borderRadius: "8px",
+      borderRadius: "999px",
       cursor: "pointer",
       fontSize: "13px",
     },
     details: {
-      marginTop: "24px",
-      padding: "20px",
-      borderRadius: "12px",
+      marginTop: "16px",
+      padding: "32px",
+      borderRadius: "24px",
       background: "#ffffff",
-      border: `1px solid ${COLORS.border}`,
     },
   };
 
@@ -183,10 +179,10 @@ export default function CalendarPage() {
     <main style={styles.page}>
       <div style={styles.container}>
         <header style={styles.header}>
-          <h1 style={{ fontSize: "30px", margin: "0 0 8px" }}>
-            イベントカレンダー
+          <h1 className="headline text-5xl md:text-6xl" style={{ margin: "0 0 16px" }}>
+            イベントカレンダー。
           </h1>
-          <p style={{ margin: 0, color: COLORS.muted }}>
+          <p className="text-xl" style={{ margin: 0, color: COLORS.muted }}>
             2026年10月〜2027年3月の企画・イベント予定
           </p>
         </header>
@@ -195,7 +191,7 @@ export default function CalendarPage() {
         <div style={styles.monthGrid}>
           {months.map(({ year, month, firstDay, daysInMonth }) => (
             <section key={`${year}-${month}`} style={styles.card}>
-              <h2 style={{ fontSize: "20px", margin: "0 0 14px" }}>
+              <h2 style={{ fontSize: "21px", fontWeight: 700, letterSpacing: "-0.01em", margin: "0 0 16px" }}>
                 {year}年{month + 1}月
               </h2>
 
@@ -311,10 +307,10 @@ export default function CalendarPage() {
         <section style={styles.details}>
           <h2
             style={{
-              fontSize: "20px",
+              fontSize: "28px",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
               marginTop: 0,
-              paddingLeft: "10px",
-              borderLeft: `4px solid ${COLORS.accent}`,
             }}
           >
             {selectedDate
@@ -333,8 +329,9 @@ export default function CalendarPage() {
             <div style={{ marginBottom: "20px" }}>
               <h3
                 style={{
-                  fontSize: "17px",
-                  color: "#6d28d9",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  color: COLORS.muted,
                   marginBottom: "12px",
                 }}
               >
@@ -345,18 +342,17 @@ export default function CalendarPage() {
                 <div
                   key={`${office.teacher}-${index}`}
                   style={{
-                    padding: "14px",
+                    padding: "20px",
                     marginBottom: "10px",
-                    borderRadius: "8px",
-                    background: "#f5f3ff",
-                    border: "1px solid #ddd6fe",
+                    borderRadius: "16px",
+                    background: COLORS.background,
                   }}
                 >
                   <h4
                     style={{
                       margin: "0 0 10px",
-                      fontSize: "16px",
-                      color: "#6d28d9",
+                      fontSize: "17px",
+                      color: COLORS.text,
                     }}
                   >
                     {office.teacher}
@@ -391,8 +387,9 @@ export default function CalendarPage() {
             <div>
               <h3
                 style={{
-                  fontSize: "17px",
-                  color: COLORS.accent,
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  color: COLORS.muted,
                   marginBottom: "12px",
                 }}
               >
@@ -411,7 +408,7 @@ export default function CalendarPage() {
                     style={{
                       margin: "0 0 12px",
                       fontSize: "18px",
-                      color: COLORS.accent,
+                      color: COLORS.text,
                     }}
                   >
                     {event.title}
@@ -455,7 +452,7 @@ export default function CalendarPage() {
           </span>
 
           <span>
-            <span style={{ color: COLORS.event }}>■</span>
+            <span style={{ color: "#b3d3f8" }}>■</span>
             {" "}イベントがある日
           </span>
 

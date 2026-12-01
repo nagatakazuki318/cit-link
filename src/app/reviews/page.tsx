@@ -30,10 +30,10 @@ const reviewColumns =
   'id, course_name, grade, professor, difficulty, workload, exam_type, comment, tag';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-normal';
+  'mt-2 w-full rounded-xl border border-black/10 bg-mist px-4 py-3 text-sm font-normal outline-none transition focus:border-action focus:bg-white focus:ring-4 focus:ring-action/15';
 
 const buttonClass =
-  'inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#a94448] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-50';
+  'inline-flex items-center justify-center whitespace-nowrap rounded-full bg-action px-6 py-3 text-[15px] text-white transition hover:bg-action-dark disabled:opacity-50';
 
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
@@ -209,17 +209,14 @@ export default function ReviewsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white px-6 py-20 font-sans text-zinc-900 antialiased sm:px-12 lg:px-20">
-      <div className="mx-auto max-w-2xl">
-        <header className="mb-20 flex flex-col justify-between gap-6 border-b border-zinc-100 pb-8 sm:flex-row sm:items-end">
+    <main className="min-h-screen bg-mist px-5 py-12 text-ink md:py-20">
+      <div className="mx-auto max-w-3xl">
+        <header className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400">
-              CIT-LINK REVIEWS
-            </p>
-            <h1 className="mb-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-              Reviews.
+            <h1 className="headline mb-4 text-5xl md:text-6xl">
+              授業評価。
             </h1>
-            <p className="text-base tracking-wide text-zinc-500">
+            <p className="text-xl leading-relaxed text-subtle">
               先輩たちが残してくれたリアルな講義の難易度やテスト情報のアーカイブ。
             </p>
           </div>
@@ -241,11 +238,11 @@ export default function ReviewsPage() {
         {showForm && (
           <form
             onSubmit={handlePost}
-            className="mb-12 space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-6"
+            className="mb-12 space-y-5 rounded-3xl bg-white p-6 md:p-10"
           >
-            <h2 className="text-lg font-semibold">授業評価を投稿</h2>
+            <h2 className="headline text-3xl">授業評価を投稿。</h2>
 
-            <fieldset disabled={posting} className="space-y-4">
+            <fieldset disabled={posting} className="space-y-5">
               {reviewFields.map(({ name, label, required }) => (
                 <label key={name} className="block text-sm font-medium">
                   {label}
@@ -321,8 +318,8 @@ export default function ReviewsPage() {
         )}
 
         <section>
-          <h2 className="mb-6 px-1 text-xs font-semibold uppercase tracking-widest text-zinc-400">
-            Recent Feedback
+          <h2 className="mb-5 px-1 text-sm font-semibold text-subtle">
+            新しい順
           </h2>
 
           {loadError && (
@@ -338,44 +335,44 @@ export default function ReviewsPage() {
           )}
 
           {loading ? (
-            <p className="py-10 text-center text-sm text-zinc-400">
+            <p className="rounded-3xl bg-white py-12 text-center text-sm text-subtle">
               読み込み中...
             </p>
           ) : reviews.length > 0 ? (
-            <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-100 bg-zinc-50 shadow-sm">
+            <div className="space-y-4">
               {reviews.map((review, index) => (
                 <div
                   key={review.id || index}
-                  className="group p-6 transition-colors hover:bg-zinc-100/80 sm:p-8"
+                  className="group rounded-3xl bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 sm:p-8"
                 >
                   <div className="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="text-base font-medium text-zinc-900 transition-colors group-hover:text-blue-600">
+                        <span className="text-xl font-semibold tracking-tight text-ink">
                           {review.course_name}
                         </span>
 
                         {review.grade && (
-                          <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-medium text-blue-700">
+                          <span className="rounded-full bg-action/10 px-2.5 py-0.5 text-[11px] font-medium text-action">
                             {review.grade}
                           </span>
                         )}
 
                         {review.tag && (
-                          <span className="rounded-full bg-zinc-200/60 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-600">
+                          <span className="rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-medium text-ink/70">
                             {review.tag}
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-sm text-subtle">
                         担当: {review.professor}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
                       <span
-                        className={`rounded-md px-2.5 py-1 ${
+                        className={`rounded-full px-3 py-1 ${
                           review.difficulty === '鬼'
                             ? 'bg-red-100 text-red-700'
                             : review.difficulty === '普通'
@@ -386,20 +383,20 @@ export default function ReviewsPage() {
                         難易度: {review.difficulty}
                       </span>
 
-                      <span className="rounded-md bg-zinc-200/70 px-2.5 py-1 text-zinc-700">
+                      <span className="rounded-full bg-mist px-3 py-1 text-ink/70">
                         負担: {review.workload}
                       </span>
                     </div>
                   </div>
 
-                  <p className="my-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-zinc-600">
+                  <p className="my-4 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-ink/80">
                     「{review.comment}」
                   </p>
 
-                  <div className="flex items-center justify-between gap-2 border-t border-zinc-200/40 pt-3 text-xs text-zinc-400">
+                  <div className="flex items-center justify-between gap-2 border-t border-black/5 pt-4 text-xs text-subtle">
                     <span>
                       試験・評価:{' '}
-                      <strong className="text-zinc-600">
+                      <strong className="text-ink/80">
                         {review.exam_type}
                       </strong>
                     </span>
@@ -414,8 +411,8 @@ export default function ReviewsPage() {
                           onClick={() => void toggleHelpful(reviewId)}
                           className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 font-medium transition-colors disabled:opacity-50 ${
                             helpful
-                              ? 'border-[#a94448] bg-[#a94448] text-white'
-                              : 'border-zinc-300 bg-white text-zinc-600 hover:border-[#a94448] hover:text-[#a94448]'
+                              ? 'border-action bg-action text-white'
+                              : 'border-black/10 bg-white text-ink/70 hover:border-action hover:text-action'
                           }`}
                         >
                           <span aria-hidden="true">👍</span>
@@ -428,15 +425,12 @@ export default function ReviewsPage() {
               ))}
             </div>
           ) : !loadError ? (
-            <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-8 text-center text-sm text-zinc-500">
+            <div className="rounded-3xl bg-white p-12 text-center text-sm text-subtle">
               まだ授業評価が投稿されていません。「＋ 投稿する」から最初のレビューを追加してみよう！
             </div>
           ) : null}
         </section>
 
-        <footer className="mt-24 text-center text-xs tracking-wider text-zinc-400">
-          Chiba Institute of Technology — Student Community
-        </footer>
       </div>
     </main>
   );

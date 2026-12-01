@@ -85,7 +85,7 @@ export default function RecentReviews() {
 
   if (loading) {
     return (
-      <p className="py-8 text-center text-gray-500">授業評価を読み込み中...</p>
+      <p className="py-8 text-center text-subtle">授業評価を読み込み中...</p>
     );
   }
 
@@ -95,14 +95,14 @@ export default function RecentReviews() {
 
   if (reviews.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed bg-white p-8 text-center">
+      <div className="rounded-3xl bg-mist p-10 text-center">
         <p className="font-bold">まだ授業評価はありません</p>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-subtle">
           受けた授業の感想を残してみましょう！
         </p>
         <Link
           href="/reviews"
-          className="mt-4 inline-block rounded-lg bg-[#a94448] px-5 py-2 text-white hover:bg-[#963f43]"
+          className="mt-5 inline-block rounded-full bg-action px-6 py-2.5 text-white hover:bg-action-dark"
         >
           ＋ 授業評価を書く
         </Link>
@@ -116,11 +116,11 @@ export default function RecentReviews() {
         <Link
           key={review.id}
           href="/reviews"
-          className="flex flex-col rounded-xl border border-gray-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
+          className="flex flex-col rounded-3xl bg-mist p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
         >
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {review.grade && (
-              <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+              <span className="rounded-full bg-action/10 px-3 py-1 text-xs font-medium text-action">
                 {review.grade}
               </span>
             )}
@@ -131,16 +131,16 @@ export default function RecentReviews() {
             </span>
           </div>
 
-          <h3 className="line-clamp-2 font-bold">{review.course_name}</h3>
-          <p className="mb-3 mt-1 text-xs text-gray-400">
+          <h3 className="line-clamp-2 text-lg font-semibold tracking-tight">{review.course_name}</h3>
+          <p className="mb-3 mt-1 text-xs text-subtle">
             担当: {review.professor}
           </p>
 
-          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">
+          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-ink/70">
             「{review.comment}」
           </p>
 
-          <div className="mt-4 flex justify-between border-t pt-3 text-xs text-gray-400">
+          <div className="mt-5 flex justify-between border-t border-black/5 pt-4 text-xs text-subtle">
             <span>負担: {review.workload}</span>
             <span>👍 参考になった {helpfulCounts[review.id] ?? 0}</span>
           </div>
