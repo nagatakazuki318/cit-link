@@ -353,13 +353,13 @@ export default function ReviewsPage() {
                         </span>
 
                         {review.grade && (
-                          <span className="rounded-full bg-action/10 px-2.5 py-0.5 text-[11px] font-medium text-action">
+                          <span className="rounded-full bg-action/10 px-2.5 py-0.5 text-xs font-medium text-action">
                             {review.grade}
                           </span>
                         )}
 
                         {review.tag && (
-                          <span className="rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-medium text-ink/70">
+                          <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-medium text-ink/70">
                             {review.tag}
                           </span>
                         )}

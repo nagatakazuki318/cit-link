@@ -289,7 +289,7 @@ export default function LabsPage() {
               <input
                 type="text"
                 placeholder="教員名・研究キーワードで検索..."
-                className="w-full pl-10 pr-9 py-3 border border-black/10 rounded-full text-sm text-ink placeholder:text-subtle/70 focus:outline-none focus:ring-4 focus:ring-action/15 focus:border-action transition-all bg-white"
+                className="w-full pl-10 pr-9 py-3 border border-black/10 rounded-full text-sm text-ink focus:outline-none focus:ring-4 focus:ring-action/15 focus:border-action transition-all bg-white"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -411,7 +411,7 @@ export default function LabsPage() {
                       </svg>
                       <span>{lab.professor}</span>
                       {lab.professorKana && (
-                        <span className="text-xs text-subtle/70 font-normal">
+                        <span className="text-xs text-subtle font-normal">
                           （{lab.professorKana}）
                         </span>
                       )}

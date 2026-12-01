@@ -76,7 +76,7 @@ export default function Home() {
               className={`group flex min-h-[460px] flex-col items-center overflow-hidden px-8 pt-14 text-center md:min-h-[580px] ${f.dark ? "bg-gradient-to-br from-action to-brand-deep text-white" : "bg-mist text-ink"}`}
             >
               <h2 className="headline mb-3 text-4xl md:text-5xl">{f.title}</h2>
-              <p className={`mb-5 max-w-md text-lg md:text-xl ${f.dark ? "text-white/80" : "text-subtle"}`}>{f.text}</p>
+              <p className={`mb-5 max-w-md text-lg md:text-xl ${f.dark ? "text-white/95" : "text-subtle"}`}>{f.text}</p>
               <span className={`text-[17px] ${f.dark ? "text-link-on-dark" : "text-action"} group-hover:underline`}>
                 {f.cta} ›
               </span>
@@ -110,9 +110,9 @@ export default function Home() {
               href="/board"
               className={CARD}
             >
-              <p className="mb-2 text-sm font-semibold text-white/70">{use.tag}</p>
+              <p className="mb-2 text-sm font-semibold text-white">{use.tag}</p>
               <h3 className="headline whitespace-pre-line text-3xl">{use.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-white/75">{use.text}</p>
+              <p className="mt-4 text-sm leading-relaxed text-white">{use.text}</p>
               <div className="mt-auto self-end text-8xl leading-none drop-shadow-lg transition duration-500 group-hover:-rotate-6 group-hover:scale-110">
                 {use.icon}
               </div>
