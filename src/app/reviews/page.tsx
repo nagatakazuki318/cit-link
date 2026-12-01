@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { supabase } from '@/lib/supabase';
+import { ThumbsUp } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface ReviewItem {
   id: string;
@@ -198,6 +200,7 @@ export default function ReviewsPage() {
 
       setReviews((current) => [data, ...current]);
       setShowForm(false);
+      toast.success('授業評価を投稿しました');
     } catch (error) {
       console.error('授業評価の投稿に失敗しました', error);
       setPostError(
@@ -371,13 +374,10 @@ export default function ReviewsPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                      {/* 色は「鬼」のときだけ赤にして、ほかは灰色でそろえる */}
                       <span
                         className={`rounded-full px-3 py-1 ${
-                          review.difficulty === '鬼'
-                            ? 'bg-red-100 text-red-700'
-                            : review.difficulty === '普通'
-                              ? 'bg-amber-100 text-amber-700'
-                              : 'bg-emerald-100 text-emerald-700'
+                          review.difficulty === '鬼' ? 'bg-action/10 text-action' : 'bg-mist text-ink/70'
                         }`}
                       >
                         難易度: {review.difficulty}
@@ -394,11 +394,14 @@ export default function ReviewsPage() {
                   </p>
 
                   <div className="flex items-center justify-between gap-2 border-t border-black/5 pt-4 text-xs text-subtle">
+                    {/* 試験・評価が書かれていないときは、ラベルも出さない */}
                     <span>
-                      試験・評価:{' '}
-                      <strong className="text-ink/80">
-                        {review.exam_type}
-                      </strong>
+                      {review.exam_type && (
+                        <>
+                          試験・評価:{' '}
+                          <strong className="text-ink/80">{review.exam_type}</strong>
+                        </>
+                      )}
                     </span>
                     {(() => {
                       const reviewId = String(review.id);
@@ -415,7 +418,7 @@ export default function ReviewsPage() {
                               : 'border-black/10 bg-white text-ink/70 hover:border-action hover:text-action'
                           }`}
                         >
-                          <span aria-hidden="true">👍</span>
+                          <ThumbsUp aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
                           参考になった ({helpfulCounts[reviewId] ?? 0})
                         </button>
                       );

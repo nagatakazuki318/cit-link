@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 
 // スライドの写真。写真を増やすときは public/images/ に置いて、ここに1行足す。
 // position は写真のどこを見せるか、label は下に出る説明。
@@ -65,7 +66,7 @@ export default function HeroSlideshow() {
           aria-label={paused ? "スライドショーを再生" : "スライドショーを一時停止"}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-sm text-ink/80 transition hover:bg-black/10"
         >
-          {paused ? "▶" : "❚❚"}
+          {paused ? <Play aria-hidden="true" className="h-4 w-4 translate-x-px" fill="currentColor" /> : <Pause aria-hidden="true" className="h-4 w-4" fill="currentColor" />}
         </button>
       </div>
     </div>

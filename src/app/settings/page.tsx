@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Lightbulb, Lock, UserRound } from 'lucide-react';
 
 export default function SettingsIndexPage() {
   return (
@@ -23,8 +24,9 @@ export default function SettingsIndexPage() {
           className="group block p-6 rounded-3xl bg-mist hover:bg-black/5 transition-all"
         >
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-base font-semibold text-ink group-hover:text-action">
-              👤 プロフィール設定
+            <h3 className="flex items-center gap-2 text-base font-semibold text-ink group-hover:text-action">
+              <UserRound aria-hidden="true" className="h-[18px] w-[18px] text-action" strokeWidth={1.75} />
+              プロフィール設定
             </h3>
             <span className="text-xs text-subtle group-hover:translate-x-1 transition-transform">
               →
@@ -40,8 +42,9 @@ export default function SettingsIndexPage() {
           className="group block p-6 rounded-3xl bg-mist hover:bg-black/5 transition-all"
         >
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-base font-semibold text-ink group-hover:text-action">
-              🔒 アカウント管理
+            <h3 className="flex items-center gap-2 text-base font-semibold text-ink group-hover:text-action">
+              <Lock aria-hidden="true" className="h-[18px] w-[18px] text-action" strokeWidth={1.75} />
+              アカウント管理
             </h3>
             <span className="text-xs text-subtle group-hover:translate-x-1 transition-transform">
               →
@@ -55,8 +58,9 @@ export default function SettingsIndexPage() {
       </div>
 
       {/* 補足メッセージ */}
-      <div className="p-4 bg-mist rounded-xl text-xs text-subtle">
-        💡 ヒント：画面左側のサイドバーから、いつでも自由に行き来が可能です。
+      <div className="flex items-start gap-2 p-4 bg-mist rounded-xl text-xs text-subtle">
+        <Lightbulb aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+        ヒント：画面左側のサイドバーから、いつでも自由に行き来が可能です。
       </div>
     </div>
   );

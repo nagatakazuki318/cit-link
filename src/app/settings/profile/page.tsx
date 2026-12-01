@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 
 export default function ProfileSettingsPage() {
@@ -69,7 +70,7 @@ export default function ProfileSettingsPage() {
       const { error } = await supabase.from('profiles').upsert(updates);
       if (error) throw error;
 
-      setMessage('プロフィールを保存しました。');
+      toast.success('プロフィールを保存しました');
     } catch (error: any) {
       setMessage('エラーが発生しました: ' + error.message);
     } finally {
