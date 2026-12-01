@@ -2,6 +2,7 @@ import Link from "next/link";
 import RecentPosts from "../components/RecentPosts";
 import RecentReviews from "../components/RecentReviews";
 import HeroSlideshow from "../components/HeroSlideshow";
+import { CARD, SCROLLER } from "../components/cardStyles";
 
 // 「CIT LINKでできること」の大きなタイル。dark は赤いタイル。
 const FEATURES = [
@@ -102,12 +103,12 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-4 px-4 pb-4 sm:scroll-px-6 sm:px-6 xl:scroll-px-[calc(50vw-34.5rem)] xl:px-[calc(50vw-34.5rem)]">
+        <div className={SCROLLER}>
           {BOARD_USES.map((use) => (
             <Link
               key={use.tag}
               href="/board"
-              className={`group relative flex h-[440px] w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] bg-gradient-to-br p-8 transition duration-500 hover:scale-[1.02] md:w-[360px] ${use.bg}`}
+              className={`${CARD} ${use.bg} text-white`}
             >
               <p className="mb-2 text-sm font-semibold text-white/80">{use.tag}</p>
               <h3 className="headline whitespace-pre-line text-3xl">{use.title}</h3>
@@ -121,41 +122,35 @@ export default function Home() {
       </section>
 
 
-      {/* 新着情報 */}
-      <section className="bg-mist">
-        <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
-
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="headline text-4xl md:text-5xl">新着情報。</h2>
-              <p className="mt-3 text-lg text-subtle">掲示板の最新の投稿です。</p>
-            </div>
-            <Link href="/board" className="text-[17px] text-action hover:underline">
-              すべて見る ›
-            </Link>
+      {/* 新着情報：掲示板セクションと同じ、横に流れる色つきのカード */}
+      <section className="bg-mist py-24">
+        <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
+          <div>
+            <h2 className="headline text-4xl md:text-6xl">新着情報。</h2>
+            <p className="mt-4 text-lg text-subtle">掲示板の最新の投稿です。</p>
           </div>
-
-          <RecentPosts />
+          <Link href="/board" className="text-[17px] text-action hover:underline">
+            すべて見る ›
+          </Link>
         </div>
+
+        <RecentPosts />
       </section>
 
 
-      {/* 授業評価 */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
-
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="headline text-4xl md:text-5xl">授業評価。</h2>
-              <p className="mt-3 text-lg text-subtle">先輩たちが残した授業の難易度や負担をチェックできます。</p>
-            </div>
-            <Link href="/reviews" className="shrink-0 text-[17px] text-action hover:underline">
-              すべて見る ›
-            </Link>
+      {/* 授業評価：同じく横に流れるカード。色は難易度ごと */}
+      <section className="bg-white py-24">
+        <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
+          <div>
+            <h2 className="headline text-4xl md:text-6xl">授業評価。</h2>
+            <p className="mt-4 text-lg text-subtle">先輩たちが残した授業の難易度や負担をチェックできます。</p>
           </div>
-
-          <RecentReviews />
+          <Link href="/reviews" className="shrink-0 text-[17px] text-action hover:underline">
+            すべて見る ›
+          </Link>
         </div>
+
+        <RecentReviews />
       </section>
     </main>
   );
