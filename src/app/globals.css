@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
-/* サイト全体の色。Appleのサイトのような、黒・白・薄いグレーと青いリンクの組み合わせ */
+/* サイト全体の色。Appleのサイトのような黒・白・薄いグレーに、指し色としてCIT LINKの赤を使う */
 @theme {
   --color-ink: #1d1d1f;      /* 文字 */
   --color-subtle: #6e6e73;   /* 補足の文字 */
   --color-mist: #f5f5f7;     /* 薄いグレーの背景 */
-  --color-action: #0071e3;   /* ボタンとリンク */
-  --color-action-dark: #0077ed;
-  --color-link-on-dark: #2997ff; /* 黒背景の上のリンク */
+  --color-action: #a94448;   /* 指し色：ボタン、リンク、選択中の表示 */
+  --color-action-dark: #8f383c;
+  --color-link-on-dark: #ff8a8f; /* 黒背景の上のリンク */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", var(--font-geist-sans), sans-serif;
 }
 

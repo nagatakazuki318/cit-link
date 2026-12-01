@@ -55,7 +55,7 @@ export default function HeroSlideshow() {
               onClick={() => setIndex(i)}
               aria-label={`${slide.label}の写真を表示`}
               aria-current={i === index}
-              className={`block h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-ink/80" : "w-2 bg-ink/25 hover:bg-ink/40"}`}
+              className={`block h-2 rounded-full transition-all duration-500 ${i === index ? "w-8 bg-action" : "w-2 bg-ink/25 hover:bg-ink/40"}`}
             />
           ))}
         </div>

@@ -4,7 +4,7 @@
   "name": "トップページ",
   "group": "ホーム",
   "what": "ログイン後に最初に見る画面",
-  "file": "screens/v/top-3.jpg",
+  "file": "screens/v/top-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -25,6 +25,13 @@
     "file": "screens/v/top-3.jpg",
     "label": "Apple風に作り直し",
     "what": "中央の大きな見出しと青いボタン、角丸の写真スライドショー、黒と灰色の大きなタイル、横に流れる色つきカード"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/top-4.jpg",
+    "what": "新着情報と授業評価を大きな角丸カードに。難易度と負担を大きく表示（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -59,7 +66,7 @@
   "name": "授業評価",
   "group": "授業評価",
   "what": "授業評価の一覧",
-  "file": "screens/v/reviews-3.jpg",
+  "file": "screens/v/reviews-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -80,6 +87,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/reviews-3.jpg",
     "what": "灰色の背景に白い角丸カードの一覧、青い投稿ボタン、「参考になった」も青に"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/reviews-4.jpg",
+    "what": "ボタンと「参考になった」を赤に（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -88,7 +102,7 @@
   "name": "掲示板",
   "group": "掲示板",
   "what": "スレッド一覧とカテゴリ",
-  "file": "screens/v/board-3.jpg",
+  "file": "screens/v/board-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -109,6 +123,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/board-3.jpg",
     "what": "灰色の背景、黒い選択中カテゴリ、白い角丸カード、青いボタン"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/board-4.jpg",
+    "what": "選択中のカテゴリとボタンを赤に（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -117,7 +138,7 @@
   "name": "スレッド作成",
   "group": "掲示板",
   "what": "新しいスレッドを立てるフォーム",
-  "file": "screens/v/board-new-3.jpg",
+  "file": "screens/v/board-new-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -138,6 +159,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/board-new-3.jpg",
     "what": "入力欄を灰色の角丸に、送信ボタンを青い丸ボタンに"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/board-new-4.jpg",
+    "what": "送信ボタンを赤に"
    }
   ]
  },
@@ -146,7 +174,7 @@
   "name": "イベントカレンダー",
   "group": "カレンダー",
   "what": "月ごとのイベント予定",
-  "file": "screens/v/calendar-3.jpg",
+  "file": "screens/v/calendar-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -167,6 +195,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/calendar-3.jpg",
     "what": "月ごとの白い角丸カード、選択中・今日の日付を青い丸に"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/calendar-4.jpg",
+    "what": "今日と選択中の日付を赤い丸に"
    }
   ]
  },
@@ -175,7 +210,7 @@
   "name": "研究室一覧",
   "group": "研究室",
   "what": "認知情報科学科の研究室紹介",
-  "file": "screens/v/labs-3.jpg",
+  "file": "screens/v/labs-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -196,6 +231,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/labs-3.jpg",
     "what": "大きな見出し、白い角丸カード、キーワードを青い丸タグに、赤い帯をなくした"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/labs-4.jpg",
+    "what": "選択中の職位、職位バッジ、キーワード、ボタンを赤に"
    }
   ]
  },
@@ -204,7 +246,7 @@
   "name": "リンク集",
   "group": "リンク",
   "what": "学内サービスへのリンク",
-  "file": "screens/v/links-3.jpg",
+  "file": "screens/v/links-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -225,6 +267,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/links-3.jpg",
     "what": "灰色の背景に、iPhoneの設定画面のような白いリスト"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/links-4.jpg",
+    "what": "矢印とバッジを赤に"
    }
   ]
  },
@@ -233,7 +282,7 @@
   "name": "ログイン",
   "group": "ログイン",
   "what": "Googleアカウントでのログインと利用規約",
-  "file": "screens/v/login-3.jpg",
+  "file": "screens/v/login-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -254,6 +303,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/login-3.jpg",
     "what": "白い角丸カードの中央寄せ、青いログインボタン"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/login-4.jpg",
+    "what": "ログインボタンを赤に"
    }
   ]
  },
@@ -262,7 +318,7 @@
   "name": "設定",
   "group": "設定",
   "what": "設定のトップ",
-  "file": "screens/v/settings-3.jpg",
+  "file": "screens/v/settings-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -283,6 +339,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/settings-3.jpg",
     "what": "大きな見出し、黒い選択中メニュー、白い角丸のパネル"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/settings-4.jpg",
+    "what": "選択中のメニューを赤に"
    }
   ]
  },
@@ -291,7 +354,7 @@
   "name": "プロフィール設定",
   "group": "設定",
   "what": "プロフィールの編集",
-  "file": "screens/v/settings-profile-3.jpg",
+  "file": "screens/v/settings-profile-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -312,6 +375,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/settings-profile-3.jpg",
     "what": "保存ボタンを青い丸ボタンに"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/settings-profile-4.jpg",
+    "what": "保存ボタンと選択中のメニューを赤に"
    }
   ]
  },
@@ -320,7 +390,7 @@
   "name": "アカウント設定",
   "group": "設定",
   "what": "メールアドレスとログアウト",
-  "file": "screens/v/settings-account-3.jpg",
+  "file": "screens/v/settings-account-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -341,6 +411,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/settings-account-3.jpg",
     "what": "ログアウトを赤文字の丸ボタンに"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/settings-account-4.jpg",
+    "what": "選択中のメニューを赤に"
    }
   ]
  },
@@ -349,7 +426,7 @@
   "name": "環境設定・通知",
   "group": "設定",
   "what": "通知やダークモードの設定",
-  "file": "screens/v/settings-preferences-3.jpg",
+  "file": "screens/v/settings-preferences-4.jpg",
   "versions": [
    {
     "v": 1,
@@ -370,6 +447,13 @@
     "at": "2026-12-01T04:10:00Z",
     "file": "screens/v/settings-preferences-3.jpg",
     "what": "チェックボックスを青に"
+   },
+   {
+    "v": 4,
+    "label": "指し色を赤に",
+    "at": "2026-12-01T04:30:00Z",
+    "file": "screens/v/settings-preferences-4.jpg",
+    "what": "チェックボックスと選択中のメニューを赤に"
    }
   ]
  }

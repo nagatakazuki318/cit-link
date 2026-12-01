@@ -325,7 +325,7 @@ export default function LabsPage() {
                     onClick={() => setSelectedRole(role)}
                     className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-ink text-white'
+                        ? 'bg-action text-white'
                         : 'bg-mist text-ink/70 hover:bg-black/10'
                     }`}
                   >
@@ -396,8 +396,8 @@ export default function LabsPage() {
                     <span
                       className={`shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${
                         lab.role === '教授'
-                          ? 'bg-ink text-white'
-                          : 'bg-mist text-ink/70'
+                          ? 'bg-action text-white'
+                          : 'bg-action/10 text-action'
                       }`}
                     >
                       {lab.role}
@@ -688,7 +688,7 @@ export default function LabsPage() {
                   href={selectedLab.detailUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between px-5 py-3 rounded-full font-medium text-sm bg-ink text-white hover:bg-black transition-colors"
+                  className="w-full flex items-center justify-between px-5 py-3 rounded-full font-medium text-sm bg-action/10 text-action hover:bg-action hover:text-white transition-colors"
                 >
                   <span>学科公式 教員紹介（詳細サイト）を開く</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

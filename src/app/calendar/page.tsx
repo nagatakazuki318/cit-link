@@ -82,8 +82,8 @@ const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
 
 // カレンダーの色
 const COLORS = {
-  accent: "#0071e3",
-  event: "#e8f1fd",
+  accent: "#a94448",
+  event: "#f6e4e5",
   background: "#f5f5f7",
   text: "#1d1d1f",
   muted: "#6e6e73",
@@ -452,7 +452,7 @@ export default function CalendarPage() {
           </span>
 
           <span>
-            <span style={{ color: "#b3d3f8" }}>■</span>
+            <span style={{ color: "#e9b9bb" }}>■</span>
             {" "}イベントがある日
           </span>
 

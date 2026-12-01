@@ -17,12 +17,13 @@ type ReviewPreview = {
 
 const PREVIEW_COUNT = 3;
 
+// 難易度の文字色。難しいほど赤く
 const difficultyClass = (difficulty: string) =>
   difficulty === "難しい" || difficulty === "鬼"
-    ? "bg-red-100 text-red-700"
+    ? "text-action"
     : difficulty === "普通"
-      ? "bg-amber-100 text-amber-700"
-      : "bg-emerald-100 text-emerald-700";
+      ? "text-amber-600"
+      : "text-emerald-600";
 
 export default function RecentReviews() {
   const [reviews, setReviews] = useState<ReviewPreview[]>([]);
@@ -83,66 +84,75 @@ export default function RecentReviews() {
     };
   }, []);
 
-  if (loading) {
+  // 読み込み中・エラーのときも、カードと同じ形の箱に表示する
+  if (loading || error) {
     return (
-      <p className="py-8 text-center text-subtle">授業評価を読み込み中...</p>
+      <div className="rounded-[28px] bg-mist p-10 text-center">
+        <p className={error ? "text-red-600" : "text-subtle"}>
+          {error || "授業評価を読み込み中..."}
+        </p>
+      </div>
     );
-  }
-
-  if (error) {
-    return <p className="py-8 text-center text-red-600">{error}</p>;
   }
 
   if (reviews.length === 0) {
     return (
-      <div className="rounded-3xl bg-mist p-10 text-center">
-        <p className="font-bold">まだ授業評価はありません</p>
-        <p className="mt-2 text-sm text-subtle">
-          受けた授業の感想を残してみましょう！
+      <div className="rounded-[28px] bg-mist px-8 py-14 text-center">
+        <p className="text-5xl" aria-hidden="true">📝</p>
+        <p className="headline mt-5 text-2xl">まだ授業評価はありません。</p>
+        <p className="mt-2 text-subtle">
+          受けた授業の感想を残してみましょう。
         </p>
         <Link
           href="/reviews"
-          className="mt-5 inline-block rounded-full bg-action px-6 py-2.5 text-white hover:bg-action-dark"
+          className="mt-6 inline-block rounded-full bg-action px-6 py-2.5 text-white transition hover:bg-action-dark"
         >
-          ＋ 授業評価を書く
+          授業評価を書く
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-3">
       {reviews.map((review) => (
         <Link
           key={review.id}
           href="/reviews"
-          className="flex flex-col rounded-3xl bg-mist p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
+          className="group flex min-h-[360px] flex-col rounded-[28px] bg-mist p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5"
         >
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            {review.grade && (
-              <span className="rounded-full bg-action/10 px-3 py-1 text-xs font-medium text-action">
-                {review.grade}
-              </span>
-            )}
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-medium ${difficultyClass(review.difficulty)}`}
-            >
-              難易度: {review.difficulty}
-            </span>
-          </div>
+          {review.grade && (
+            <p className="mb-2 text-sm font-semibold text-action">{review.grade}</p>
+          )}
 
-          <h3 className="line-clamp-2 text-lg font-semibold tracking-tight">{review.course_name}</h3>
-          <p className="mb-3 mt-1 text-xs text-subtle">
-            担当: {review.professor}
+          <h3 className="headline line-clamp-2 text-2xl">{review.course_name}</h3>
+          <p className="mt-1 text-sm text-subtle">
+            {review.professor}
           </p>
 
-          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-ink/70">
+          {/* 難易度と負担を大きく並べる */}
+          <dl className="my-6 grid grid-cols-2 gap-4 border-y border-black/5 py-5">
+            <div>
+              <dt className="text-xs text-subtle">難易度</dt>
+              <dd className={`mt-1 text-2xl font-bold tracking-tight ${difficultyClass(review.difficulty)}`}>
+                {review.difficulty}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-subtle">負担</dt>
+              <dd className="mt-1 text-2xl font-bold tracking-tight text-ink">
+                {review.workload}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="line-clamp-3 flex-1 text-[15px] leading-relaxed text-subtle">
             「{review.comment}」
           </p>
 
-          <div className="mt-5 flex justify-between border-t border-black/5 pt-4 text-xs text-subtle">
-            <span>負担: {review.workload}</span>
-            <span>👍 参考になった {helpfulCounts[review.id] ?? 0}</span>
+          <div className="mt-6 flex items-center justify-between text-sm">
+            <span className="text-subtle">👍 参考になった {helpfulCounts[review.id] ?? 0}</span>
+            <span className="text-action group-hover:underline">読む ›</span>
           </div>
         </Link>
       ))}

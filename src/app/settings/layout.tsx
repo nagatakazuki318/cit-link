@@ -45,7 +45,7 @@ export default function SettingsLayout({
                     href={item.href}
                     className={`block px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-ink text-white'
+                        ? 'bg-action text-white'
                         : 'text-subtle hover:bg-black/5 hover:text-ink'
                     }`}
                   >
