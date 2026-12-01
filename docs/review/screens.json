@@ -4,7 +4,7 @@
   "name": "トップページ",
   "group": "ホーム",
   "what": "ログイン後に最初に見る画面",
-  "file": "screens/v/top-7.jpg",
+  "file": "screens/v/top-8.jpg",
   "versions": [
    {
     "v": 1,
@@ -53,6 +53,13 @@
     "at": "2026-12-01T05:00:00Z",
     "file": "screens/v/top-7.jpg",
     "what": "新着情報はニュースページ風（大きな注目記事＋細い線の一覧）、授業評価は製品比較風（白い面を3列に区切る）。掲示板のカードは赤の上の半透明の白に（撮影用のサンプルデータ入り。本番のデータではありません）"
+   },
+   {
+    "v": 8,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/top-8.jpg",
+    "what": "赤い背景の上の説明文とカードの文字を、白をはっきりさせて読みやすく（撮影用のサンプルデータ入り。本番のデータではありません）"
    }
   ]
  },
@@ -87,7 +94,7 @@
   "name": "授業評価",
   "group": "授業評価",
   "what": "授業評価の一覧",
-  "file": "screens/v/reviews-4.jpg",
+  "file": "screens/v/reviews-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -115,6 +122,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/reviews-4.jpg",
     "what": "ボタンと「参考になった」を赤に（撮影用のサンプルデータ入り。本番のデータではありません）"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/reviews-5.jpg",
+    "what": "授業の種類を示す小さなラベルを11pxから12pxに（撮影用のサンプルデータ入り）"
    }
   ]
  },
@@ -123,7 +137,7 @@
   "name": "掲示板",
   "group": "掲示板",
   "what": "スレッド一覧とカテゴリ",
-  "file": "screens/v/board-4.jpg",
+  "file": "screens/v/board-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -151,6 +165,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/board-4.jpg",
     "what": "選択中のカテゴリとボタンを赤に（撮影用のサンプルデータ入り。本番のデータではありません）"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/board-5.jpg",
+    "what": "検索欄の例文と、日付・件数・投稿者名の灰色を読める濃さに（撮影用のサンプルデータ入り）"
    }
   ]
  },
@@ -159,7 +180,7 @@
   "name": "スレッド作成",
   "group": "掲示板",
   "what": "新しいスレッドを立てるフォーム",
-  "file": "screens/v/board-new-4.jpg",
+  "file": "screens/v/board-new-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -187,6 +208,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/board-new-4.jpg",
     "what": "送信ボタンを赤に"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/board-new-5.jpg",
+    "what": "入力欄の例文を読める濃さの灰色に"
    }
   ]
  },
@@ -231,7 +259,7 @@
   "name": "研究室一覧",
   "group": "研究室",
   "what": "認知情報科学科の研究室紹介",
-  "file": "screens/v/labs-4.jpg",
+  "file": "screens/v/labs-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -259,6 +287,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/labs-4.jpg",
     "what": "選択中の職位、職位バッジ、キーワード、ボタンを赤に"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/labs-5.jpg",
+    "what": "検索欄の例文と、教員の肩書きの灰色を読める濃さに"
    }
   ]
  },
@@ -267,7 +302,7 @@
   "name": "リンク集",
   "group": "リンク",
   "what": "学内サービスへのリンク",
-  "file": "screens/v/links-4.jpg",
+  "file": "screens/v/links-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -295,6 +330,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/links-4.jpg",
     "what": "矢印とバッジを赤に"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/links-5.jpg",
+    "what": "「Essential」「Career」のバッジを10pxから12pxに"
    }
   ]
  },
@@ -411,7 +453,7 @@
   "name": "アカウント設定",
   "group": "設定",
   "what": "メールアドレスとログアウト",
-  "file": "screens/v/settings-account-4.jpg",
+  "file": "screens/v/settings-account-5.jpg",
   "versions": [
    {
     "v": 1,
@@ -439,6 +481,13 @@
     "at": "2026-12-01T04:30:00Z",
     "file": "screens/v/settings-account-4.jpg",
     "what": "選択中のメニューを赤に"
+   },
+   {
+    "v": 5,
+    "label": "文字を読みやすく（Impeccable）",
+    "at": "2026-12-01T08:10:00Z",
+    "file": "screens/v/settings-account-5.jpg",
+    "what": "注意書きを11pxから12pxに、ログアウトボタンの赤を指し色の赤に"
    }
   ]
  },
