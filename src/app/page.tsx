@@ -12,14 +12,14 @@ const FEATURES = [
   { href: "/labs", icon: "🔬", title: "研究室・教授", text: "認知情報科学科の研究室と、教授の研究。", cta: "研究室を見る", dark: true },
 ];
 
-// 「掲示板でできること」の横に流れるカード。bg はカードの色。
+// 「掲示板でできること」の横に流れるカード。
 const BOARD_USES = [
-  { icon: "💬", tag: "質問・相談", title: "わからないことは、\n先輩に聞こう。", text: "授業や大学生活について、先輩や同級生に質問できます。", bg: "from-[#f472b6] to-[#be185d]" },
-  { icon: "📝", tag: "アンケート協力", title: "回答を、\n集めよう。", text: "授業や研究などのアンケートへの協力を募集できます。", bg: "from-[#f6c453] to-[#e08e0b]" },
-  { icon: "🧪", tag: "実験協力", title: "実験の参加者を、\n見つけよう。", text: "認知科学などの実験に協力してくれる学生を募集できます。", bg: "from-[#34c38f] to-[#138a5e]" },
-  { icon: "👥", tag: "メンバー募集", title: "仲間を、\n探そう。", text: "サークルやプロジェクトなどのメンバーを募集できます。", bg: "from-[#4aa3ff] to-[#1f5fbf]" },
-  { icon: "🔬", tag: "研究・研究室紹介", title: "研究を、\n伝えよう。", text: "自分の研究や興味のある研究について紹介できます。", bg: "from-[#a78bfa] to-[#6d4ad8]" },
-  { icon: "🎉", tag: "学生活動・イベント", title: "イベントを、\n広めよう。", text: "学生同士の交流やイベントの情報を共有できます。", bg: "from-[#ff9f5a] to-[#d9601a]" },
+  { icon: "💬", tag: "質問・相談", title: "わからないことは、\n先輩に聞こう。", text: "授業や大学生活について、先輩や同級生に質問できます。" },
+  { icon: "📝", tag: "アンケート協力", title: "回答を、\n集めよう。", text: "授業や研究などのアンケートへの協力を募集できます。" },
+  { icon: "🧪", tag: "実験協力", title: "実験の参加者を、\n見つけよう。", text: "認知科学などの実験に協力してくれる学生を募集できます。" },
+  { icon: "👥", tag: "メンバー募集", title: "仲間を、\n探そう。", text: "サークルやプロジェクトなどのメンバーを募集できます。" },
+  { icon: "🔬", tag: "研究・研究室紹介", title: "研究を、\n伝えよう。", text: "自分の研究や興味のある研究について紹介できます。" },
+  { icon: "🎉", tag: "学生活動・イベント", title: "イベントを、\n広めよう。", text: "学生同士の交流やイベントの情報を共有できます。" },
 ];
 
 export default function Home() {
@@ -89,7 +89,7 @@ export default function Home() {
       </section>
 
 
-      {/* 掲示板でできること：赤い背景に、横に流れる色つきのカード */}
+      {/* 掲示板でできること：赤い背景に、半透明の白いカードが横に流れる */}
       <section className="bg-gradient-to-br from-action via-[#8f383c] to-brand-deep py-24 text-white">
 
         <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
@@ -108,11 +108,11 @@ export default function Home() {
             <Link
               key={use.tag}
               href="/board"
-              className={`${CARD} ${use.bg} text-white`}
+              className={CARD}
             >
-              <p className="mb-2 text-sm font-semibold text-white/80">{use.tag}</p>
+              <p className="mb-2 text-sm font-semibold text-white/70">{use.tag}</p>
               <h3 className="headline whitespace-pre-line text-3xl">{use.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-white/85">{use.text}</p>
+              <p className="mt-4 text-sm leading-relaxed text-white/75">{use.text}</p>
               <div className="mt-auto self-end text-8xl leading-none drop-shadow-lg transition duration-500 group-hover:-rotate-6 group-hover:scale-110">
                 {use.icon}
               </div>
@@ -122,35 +122,39 @@ export default function Home() {
       </section>
 
 
-      {/* 新着情報：掲示板セクションと同じ、横に流れる色つきのカード */}
-      <section className="bg-mist py-24">
-        <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
-          <div>
-            <h2 className="headline text-4xl md:text-6xl">新着情報。</h2>
-            <p className="mt-4 text-lg text-subtle">掲示板の最新の投稿です。</p>
+      {/* 新着情報：大きな注目記事と、細い線で区切った一覧 */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="headline text-4xl md:text-6xl">新着情報。</h2>
+              <p className="mt-4 text-lg text-subtle">掲示板の最新の投稿です。</p>
+            </div>
+            <Link href="/board" className="text-[17px] text-action hover:underline">
+              すべて見る ›
+            </Link>
           </div>
-          <Link href="/board" className="text-[17px] text-action hover:underline">
-            すべて見る ›
-          </Link>
-        </div>
 
-        <RecentPosts />
+          <RecentPosts />
+        </div>
       </section>
 
 
-      {/* 授業評価：同じく横に流れるカード。色は難易度ごと */}
-      <section className="bg-white py-24">
-        <div className="mx-auto mb-12 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
-          <div>
-            <h2 className="headline text-4xl md:text-6xl">授業評価。</h2>
-            <p className="mt-4 text-lg text-subtle">先輩たちが残した授業の難易度や負担をチェックできます。</p>
+      {/* 授業評価：製品の比較表のように、3つを細い線で区切って並べる */}
+      <section className="bg-mist py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="headline text-4xl md:text-6xl">授業評価。</h2>
+              <p className="mt-4 text-lg text-subtle">先輩たちが残した授業の難易度や負担をチェックできます。</p>
+            </div>
+            <Link href="/reviews" className="shrink-0 text-[17px] text-action hover:underline">
+              すべて見る ›
+            </Link>
           </div>
-          <Link href="/reviews" className="shrink-0 text-[17px] text-action hover:underline">
-            すべて見る ›
-          </Link>
-        </div>
 
-        <RecentReviews />
+          <RecentReviews />
+        </div>
       </section>
     </main>
   );
