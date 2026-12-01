@@ -17,7 +17,6 @@
     "label": "スライドショーと色分け",
     "at": "2026-12-01T03:26:00Z",
     "file": "screens/v/top-2.jpg",
-    "clip": "screens/v/top-2.mp4",
     "what": "写真のスライドショー、大きな見出し、色と大きさの違うタイル、暗い背景の掲示板セクションに変更"
    },
    {
@@ -25,10 +24,34 @@
     "at": "2026-12-01T03:45:00Z",
     "file": "screens/v/top-3.jpg",
     "label": "Apple風に作り直し",
-    "clip": "screens/v/top-3.mp4",
     "what": "中央の大きな見出しと青いボタン、角丸の写真スライドショー、黒と灰色の大きなタイル、横に流れる色つきカード"
    }
+  ]
+ },
+ {
+  "id": "top-slideshow",
+  "name": "トップページ（スライドショー）",
+  "group": "ホーム",
+  "what": "トップページのスライドショーの動き（8秒）",
+  "versions": [
+   {
+    "v": 1,
+    "label": "スライドショーと色分け",
+    "at": "2026-12-01T03:26:00Z",
+    "file": "screens/v/top-slideshow-2.jpg",
+    "clip": "screens/v/top-2.mp4",
+    "what": "写真が6秒ごとにフェードで切り替わり、表示中はゆっくり寄る（暖色系デザインのとき）"
+   },
+   {
+    "v": 2,
+    "label": "Apple風に作り直し",
+    "at": "2026-12-01T03:45:00Z",
+    "file": "screens/v/top-slideshow-3.jpg",
+    "clip": "screens/v/top-3.mp4",
+    "what": "角丸の枠の中で写真が切り替わり、ゆっくり寄る。下に切り替えと一時停止のボタン"
+   }
   ],
+  "file": "screens/v/top-slideshow-3.jpg",
   "clip": "screens/v/top-3.mp4"
  },
  {
