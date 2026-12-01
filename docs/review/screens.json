@@ -1,0 +1,182 @@
+[
+ {
+  "id": "top",
+  "name": "トップページ",
+  "group": "ホーム",
+  "what": "ログイン後に最初に見る画面",
+  "file": "screens/v/top-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/top-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "reviews",
+  "name": "授業評価",
+  "group": "授業評価",
+  "what": "授業評価の一覧",
+  "file": "screens/v/reviews-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/reviews-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "board",
+  "name": "掲示板",
+  "group": "掲示板",
+  "what": "スレッド一覧とカテゴリ",
+  "file": "screens/v/board-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/board-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "board-new",
+  "name": "スレッド作成",
+  "group": "掲示板",
+  "what": "新しいスレッドを立てるフォーム",
+  "file": "screens/v/board-new-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/board-new-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "calendar",
+  "name": "イベントカレンダー",
+  "group": "カレンダー",
+  "what": "月ごとのイベント予定",
+  "file": "screens/v/calendar-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/calendar-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "labs",
+  "name": "研究室一覧",
+  "group": "研究室",
+  "what": "認知情報科学科の研究室紹介",
+  "file": "screens/v/labs-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/labs-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "links",
+  "name": "リンク集",
+  "group": "リンク",
+  "what": "学内サービスへのリンク",
+  "file": "screens/v/links-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/links-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "login",
+  "name": "ログイン",
+  "group": "ログイン",
+  "what": "Googleアカウントでのログインと利用規約",
+  "file": "screens/v/login-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/login-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings",
+  "name": "設定",
+  "group": "設定",
+  "what": "設定のトップ",
+  "file": "screens/v/settings-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/settings-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-profile",
+  "name": "プロフィール設定",
+  "group": "設定",
+  "what": "プロフィールの編集",
+  "file": "screens/v/settings-profile-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/settings-profile-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-account",
+  "name": "アカウント設定",
+  "group": "設定",
+  "what": "メールアドレスとログアウト",
+  "file": "screens/v/settings-account-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/settings-account-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-preferences",
+  "name": "環境設定・通知",
+  "group": "設定",
+  "what": "通知やダークモードの設定",
+  "file": "screens/v/settings-preferences-1.jpg",
+  "versions": [
+   {
+    "v": 1,
+    "label": "初回撮影",
+    "at": "2026-12-01T03:19:00Z",
+    "file": "screens/v/settings-preferences-1.jpg"
+   }
+  ]
+ }
+]
