@@ -26,27 +26,27 @@ export default function AccountSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-base font-semibold text-zinc-900 mb-1">アカウント管理</h2>
-        <p className="text-xs text-zinc-500 mb-6">ログイン情報やセッションの管理を行います。</p>
+        <h2 className="text-base font-semibold text-ink mb-1">アカウント管理</h2>
+        <p className="text-xs text-subtle mb-6">ログイン情報やセッションの管理を行います。</p>
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-zinc-600 mb-1.5">登録メールアドレス</label>
+        <label className="block text-xs font-medium text-subtle mb-1.5">登録メールアドレス</label>
         <input
           type="email"
           value={email}
           disabled
-          className="w-full px-4 py-2.5 bg-zinc-100 border border-zinc-200 rounded-xl text-sm text-zinc-500 cursor-not-allowed"
+          className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm text-subtle cursor-not-allowed"
         />
-        <p className="mt-1 text-[11px] text-zinc-400">※大学ドメイン（@chibatech.ac.jp）のアカウントです。</p>
+        <p className="mt-1 text-[11px] text-subtle">※大学ドメイン（@chibatech.ac.jp）のアカウントです。</p>
       </div>
 
-      <div className="pt-6 border-t border-zinc-100">
-        <h3 className="text-sm font-semibold text-zinc-900 mb-2">ログアウト</h3>
-        <p className="text-xs text-zinc-500 mb-4">このデバイスでのセッションを終了します。</p>
+      <div className="pt-6 border-t border-black/5">
+        <h3 className="text-sm font-semibold text-ink mb-2">ログアウト</h3>
+        <p className="text-xs text-subtle mb-4">このデバイスでのセッションを終了します。</p>
         <button
           onClick={handleLogout}
-          className="px-5 py-2.5 bg-zinc-200 text-zinc-800 text-xs font-medium rounded-xl hover:bg-zinc-300 transition-colors"
+          className="px-5 py-2.5 bg-mist text-red-600 text-sm font-medium rounded-full hover:bg-red-50 transition-colors"
         >
           ログアウトする
         </button>

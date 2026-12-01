@@ -49,77 +49,85 @@ export default function RecentPosts() {
     };
   }, []);
 
-  // 更新日時が新しい順に並べ、3件だけ表示
+  // 更新日時が新しい順に並べ、5件まで表示（1件目を大きく、残りを一覧に）
   const recentThreads = [...threads]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 3);
+    .slice(0, 5);
 
   // 日付の表示形式
   const formatDate = (value: string) => {
     return new Date(value).toLocaleDateString("ja-JP", {
       year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
+      month: "long",
+      day: "numeric",
     });
   };
 
-  if (loading) {
-    return <p className="py-8 text-center text-gray-500">新着情報を読み込み中...</p>;
-  }
-
-  if (error) {
-    return <p className="py-8 text-center text-red-600">{error}</p>;
-  }
-
-  if (recentThreads.length === 0) {
+  // 読み込み中・エラー・投稿なしのときは、灰色の面に一言だけ出す
+  if (loading || error || recentThreads.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed bg-gray-50 p-8 text-center">
-        <p className="font-bold">まだ投稿はありません</p>
-        <p className="mt-2 text-sm text-gray-500">
-          最初の投稿をしてみましょう！
+      <div className="rounded-[28px] bg-mist px-8 py-16 text-center">
+        <p className={`text-lg ${error ? "text-red-600" : "text-subtle"}`}>
+          {error || (loading ? "読み込み中…" : "まだ投稿はありません。")}
         </p>
-        <Link
-          href="/board/new"
-          className="mt-4 inline-block rounded-lg bg-[#a94448] px-5 py-2 text-white hover:bg-[#963f43]"
-        >
-          ＋ 投稿する
-        </Link>
+        {!loading && !error && (
+          <Link href="/board/new" className="mt-3 inline-block text-[17px] text-action hover:underline">
+            最初の投稿をする ›
+          </Link>
+        )}
       </div>
     );
   }
 
+  const [featured, ...rest] = recentThreads;
+  const replies = (thread: Thread) => Math.max(0, thread.posts.length - 1);
+
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {recentThreads.map((thread) => (
-        <Link
-          key={thread.id}
-          href="/board"
-          className="rounded-xl border border-gray-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
-        >
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-[#a94448]">
-              {thread.category}
-            </span>
+    <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr]">
 
-            <time className="text-xs text-gray-400">
-              {formatDate(thread.updatedAt)}
-            </time>
-          </div>
+      {/* いちばん新しい投稿を大きく */}
+      <Link
+        href="/board"
+        className="group flex min-h-[380px] flex-col rounded-[28px] bg-mist p-8 transition hover:bg-[#ececf0] md:p-10"
+      >
+        <p className="text-sm font-semibold text-action">{featured.category}</p>
+        <h3 className="headline mt-3 line-clamp-3 text-3xl md:text-4xl">{featured.title}</h3>
+        <p className="mt-5 line-clamp-3 text-lg leading-relaxed text-subtle">
+          {featured.posts[0]?.body || "投稿内容はありません。"}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8 text-sm text-subtle">
+          <span>
+            {featured.posts[0]?.name || "投稿者"} ・ {formatDate(featured.updatedAt)} ・ 返信 {replies(featured)} 件
+          </span>
+          <span className="text-[15px] text-action group-hover:underline">続きを読む ›</span>
+        </div>
+      </Link>
 
-          <h3 className="mb-3 line-clamp-2 font-bold">
-            {thread.title}
-          </h3>
-
-          <p className="line-clamp-3 text-sm leading-relaxed text-gray-600">
-            {thread.posts[0]?.body || "投稿内容はありません。"}
-          </p>
-
-          <div className="mt-4 flex justify-between border-t pt-3 text-xs text-gray-400">
-            <span>{thread.posts[0]?.name || "投稿者"}</span>
-            <span>{Math.max(0, thread.posts.length - 1)} 件の返信</span>
-          </div>
-        </Link>
-      ))}
+      {/* 2件目以降は、細い線で区切った一覧に */}
+      {rest.length > 0 && (
+        <ul className="self-start divide-y divide-black/10 border-y border-black/10">
+          {rest.map((thread) => (
+            <li key={thread.id}>
+              <Link href="/board" className="group flex items-center justify-between gap-6 py-6">
+                <div className="min-w-0">
+                  <p className="text-xs text-subtle">
+                    <span className="font-semibold text-action">{thread.category}</span>
+                    <span className="mx-2">・</span>
+                    {formatDate(thread.updatedAt)}
+                  </p>
+                  <h3 className="mt-1.5 line-clamp-2 text-lg font-semibold tracking-tight transition group-hover:text-action">
+                    {thread.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-subtle">返信 {replies(thread)} 件</p>
+                </div>
+                <span className="shrink-0 text-xl text-black/25 transition group-hover:translate-x-0.5 group-hover:text-action" aria-hidden="true">
+                  ›
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

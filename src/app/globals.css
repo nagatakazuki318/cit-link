@@ -1,1 +1,51 @@
 @import "tailwindcss";
+
+/* サイト全体の色。Appleのサイトのような黒・白・薄いグレーに、指し色としてCIT LINKの赤を使う */
+@theme {
+  --color-ink: #1d1d1f;      /* 文字 */
+  --color-subtle: #6e6e73;   /* 補足の文字 */
+  --color-mist: #f5f5f7;     /* 薄いグレーの背景 */
+  --color-action: #a94448;   /* 指し色：ボタン、リンク、選択中の表示 */
+  --color-action-dark: #8f383c;
+  --color-brand-deep: #6e2326; /* 赤い背景のグラデーションの濃い側 */
+  --color-link-on-dark: #ffe3e4; /* 赤い背景の上のリンク */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", var(--font-geist-sans), sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+}
+
+/* 大きな見出しは字間を少し詰める */
+.headline {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+/* トップページのスライドショー：写真をゆっくり寄せて動きを出す */
+@keyframes hero-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+
+/* トップページの見出しや要素をふわっと出す */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-rise-in {
+  animation: rise-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 横にスクロールするカード列のスクロールバーを隠す */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in { animation: none; }
+}

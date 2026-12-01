@@ -263,20 +263,18 @@ export default function LabsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-12">
+    <main className="min-h-screen bg-mist py-12 px-4 text-ink sm:px-6 md:py-20 lg:px-12">
       <div className="max-w-6xl mx-auto">
         
         {/* ヘッダー部分 */}
-        <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs mb-8">
+        <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#a94448]/10 text-[#a94448] text-xs font-bold mb-3">
-                LABORATORIES
-              </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight mb-2">
-                認知情報科学科 研究室一覧
+              <p className="mb-3 text-lg font-semibold text-subtle">認知情報科学科</p>
+              <h1 className="headline mb-4 text-5xl md:text-6xl">
+                研究室一覧。
               </h1>
-              <p className="text-slate-600 text-sm md:text-base">
+              <p className="max-w-2xl text-xl leading-relaxed text-subtle">
                 興味のある研究分野や教員名から研究室を探し、各研究室サイトや教員詳細ページへアクセスできます。
               </p>
             </div>
@@ -284,14 +282,14 @@ export default function LabsPage() {
             {/* 検索バー */}
             <div className="relative w-full md:w-80 shrink-0">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <svg className="h-5 w-5 text-subtle/70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
                 </svg>
               </div>
               <input
                 type="text"
                 placeholder="教員名・研究キーワードで検索..."
-                className="w-full pl-10 pr-9 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#a94448] focus:border-[#a94448] transition-all bg-slate-50 focus:bg-white"
+                className="w-full pl-10 pr-9 py-3 border border-black/10 rounded-full text-sm text-ink placeholder:text-subtle/70 focus:outline-none focus:ring-4 focus:ring-action/15 focus:border-action transition-all bg-white"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -300,7 +298,7 @@ export default function LabsPage() {
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="検索文字をクリア"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-subtle/70 hover:text-subtle"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -311,10 +309,10 @@ export default function LabsPage() {
           </div>
 
           {/* 絞り込みエリア（役職＆キーワードタグ） */}
-          <div className="mt-6 pt-6 border-t border-slate-100 flex flex-col gap-4">
+          <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-white p-6">
             {/* 役職フィルタ */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 mr-1">職位：</span>
+              <span className="text-xs font-bold text-subtle mr-1">職位：</span>
               {(['すべて', '教授', '准教授', '助教'] as RoleFilter[]).map(role => {
                 const isActive = selectedRole === role;
                 const count = role === 'すべて'
@@ -325,10 +323,10 @@ export default function LabsPage() {
                     key={role}
                     type="button"
                     onClick={() => setSelectedRole(role)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#a94448] text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-action text-white'
+                        : 'bg-mist text-ink/70 hover:bg-black/10'
                     }`}
                   >
                     {role} ({count})
@@ -339,7 +337,7 @@ export default function LabsPage() {
 
             {/* 分野タグフィルタ */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-500 mr-1">注目キーワード：</span>
+              <span className="text-xs font-bold text-subtle mr-1">注目キーワード：</span>
               {allFields.map(field => {
                 const isSelected = selectedField === field;
                 return (
@@ -347,10 +345,10 @@ export default function LabsPage() {
                     key={field}
                     type="button"
                     onClick={() => setSelectedField(isSelected ? null : field)}
-                    className={`text-xs px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer border ${
+                    className={`text-xs px-3 py-1 rounded-full font-medium transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-[#a94448] text-white border-[#a94448]'
-                        : 'bg-white text-slate-600 border-slate-200 hover:border-[#a94448]/50 hover:text-[#a94448]'
+                        ? 'bg-action text-white border-action'
+                        : 'bg-white text-ink/70 border-black/10 hover:border-action/50 hover:text-action'
                     }`}
                   >
                     #{field}
@@ -363,15 +361,15 @@ export default function LabsPage() {
 
         {/* 検索結果件数とリセットボタン */}
         <div className="mb-5 flex items-center justify-between px-1">
-          <div className="text-sm font-medium text-slate-600">
-            全 <span className="font-bold text-slate-800">{MOCK_LABS.length}</span> 研究室中{' '}
-            <span className="text-[#a94448] font-bold text-base">{filteredLabs.length}</span> 件を表示
+          <div className="text-sm font-medium text-subtle">
+            全 <span className="font-bold text-ink">{MOCK_LABS.length}</span> 研究室中{' '}
+            <span className="text-action font-bold text-base">{filteredLabs.length}</span> 件を表示
           </div>
           {hasActiveFilter && (
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-bold text-[#a94448] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-action hover:underline flex items-center gap-1 cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -386,42 +384,39 @@ export default function LabsPage() {
           {filteredLabs.map(lab => (
             <article 
               key={lab.id} 
-              className="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg hover:border-[#a94448]/40 transition-all duration-200 flex flex-col h-full"
+              className="group bg-white rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 transition-all duration-300 flex flex-col h-full"
             >
-              {/* アクセントバー */}
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#a94448] to-[#cf6569]" />
-
-              <div className="p-6 flex flex-col flex-grow">
+              <div className="p-7 flex flex-col flex-grow">
                 {/* カード上部：研究室名・職位バッジ・担当教員 */}
                 <div className="mb-4">
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <h2 className="text-xl font-extrabold text-slate-800 group-hover:text-[#a94448] transition-colors">
+                    <h2 className="text-2xl font-bold tracking-tight text-ink">
                       {lab.labName}
                     </h2>
                     <span
-                      className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded-md ${
+                      className={`shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${
                         lab.role === '教授'
-                          ? 'bg-slate-800 text-white'
-                          : 'bg-slate-200 text-slate-700'
+                          ? 'bg-action text-white'
+                          : 'bg-action/10 text-action'
                       }`}
                     >
                       {lab.role}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-slate-700 font-semibold text-sm bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                  <div className="flex items-center justify-between text-ink/80 font-semibold text-sm bg-mist px-4 py-2.5 rounded-2xl">
                     <div className="flex items-center flex-wrap gap-x-1.5">
-                      <svg className="w-4 h-4 mr-0.5 text-[#a94448] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 mr-0.5 text-action shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
                       <span>{lab.professor}</span>
                       {lab.professorKana && (
-                        <span className="text-xs text-slate-400 font-normal">
+                        <span className="text-xs text-subtle/70 font-normal">
                           （{lab.professorKana}）
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-500 font-medium shrink-0">
+                    <span className="text-xs text-subtle font-medium shrink-0">
                       定員 {lab.capacity}名
                     </span>
                   </div>
@@ -437,10 +432,10 @@ export default function LabsPage() {
                         type="button"
                         onClick={() => setSelectedField(isSelected ? null : field)}
                         title={`「${field}」で絞り込む`}
-                        className={`text-xs px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer border ${
+                        className={`text-xs px-3 py-1 rounded-full font-medium transition-colors cursor-pointer border ${
                           isSelected
-                            ? 'bg-[#a94448] text-white border-[#a94448]'
-                            : 'bg-[#a94448]/8 text-[#a94448] border-[#a94448]/20 hover:bg-[#a94448]/15'
+                            ? 'bg-action text-white border-action'
+                            : 'bg-action/8 text-action border-transparent hover:bg-action/15'
                         }`}
                       >
                         #{field}
@@ -450,59 +445,59 @@ export default function LabsPage() {
                 </div>
 
                 {/* 説明文（全文を読みやすく表示） */}
-                <p className="text-slate-600 text-sm leading-7 mb-4 flex-grow">
+                <p className="text-subtle text-sm leading-7 mb-4 flex-grow">
                   {lab.description}
                 </p>
 
                 {/* オフィスアワー・連絡先情報（データがある場合） */}
                 {lab.officeHour && (
-                  <div className="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-2">
-                    <div className="font-bold text-[#a94448] flex items-center gap-1.5 pb-1 border-b border-slate-200/70">
+                  <div className="mb-5 p-3.5 rounded-2xl bg-mist text-xs space-y-2">
+                    <div className="font-bold text-action flex items-center gap-1.5 pb-1 border-b border-black/5">
                       <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                       <span>オフィスアワー・連絡先</span>
                     </div>
-                    <dl className="space-y-1.5 text-slate-600">
+                    <dl className="space-y-1.5 text-subtle">
                       <div className="flex items-start gap-2">
-                        <dt className="font-bold text-slate-500 shrink-0 w-16">曜日・時間</dt>
-                        <dd className="font-semibold text-slate-800">{lab.officeHour.schedule}</dd>
+                        <dt className="font-bold text-subtle shrink-0 w-16">曜日・時間</dt>
+                        <dd className="font-semibold text-ink">{lab.officeHour.schedule}</dd>
                       </div>
                       <div className="flex items-start gap-2">
-                        <dt className="font-bold text-slate-500 shrink-0 w-16">場所</dt>
-                        <dd className="text-slate-700">{lab.officeHour.location}</dd>
+                        <dt className="font-bold text-subtle shrink-0 w-16">場所</dt>
+                        <dd className="text-ink/80">{lab.officeHour.location}</dd>
                       </div>
                       <div className="flex items-start gap-2">
-                        <dt className="font-bold text-slate-500 shrink-0 w-16">メール</dt>
+                        <dt className="font-bold text-subtle shrink-0 w-16">メール</dt>
                         <dd className="break-all">
                           <a
                             href={`mailto:${lab.officeHour.email}`}
-                            className="text-[#a94448] hover:underline font-medium"
+                            className="text-action hover:underline font-medium"
                           >
                             {lab.officeHour.email}
                           </a>
                         </dd>
                       </div>
                       <div className="flex items-start gap-2">
-                        <dt className="font-bold text-slate-500 shrink-0 w-16">備考</dt>
-                        <dd className="text-slate-600 leading-relaxed">{lab.officeHour.note}</dd>
+                        <dt className="font-bold text-subtle shrink-0 w-16">備考</dt>
+                        <dd className="text-subtle leading-relaxed">{lab.officeHour.note}</dd>
                       </div>
                     </dl>
                   </div>
                 )}
 
                 {/* カード下部：各種サイトへのアクセスボタン */}
-                <div className="pt-4 border-t border-slate-100 mt-auto flex flex-col gap-2">
+                <div className="pt-4 border-t border-black/5 mt-auto flex flex-col gap-2">
                   <div className="grid grid-cols-2 gap-2">
                     {/* 教員詳細サイト（学科公式） */}
                     <a
                       href={lab.detailUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-mist text-ink/80 hover:bg-black/10 transition-colors"
                     >
                       <span>教員詳細サイト</span>
-                      <svg className="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 text-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
                     </a>
@@ -513,7 +508,7 @@ export default function LabsPage() {
                         href={lab.labUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#a94448] text-white hover:bg-[#8a373a] transition-colors shadow-2xs"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-action text-white hover:bg-action-dark transition-colors"
                       >
                         <span>研究室サイト</span>
                         <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -525,7 +520,7 @@ export default function LabsPage() {
                         href={lab.researchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#a94448]/10 text-[#a94448] hover:bg-[#a94448] hover:text-white transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-action/10 text-action hover:bg-action hover:text-white transition-colors"
                       >
                         <span>{lab.researchUrlLabel || '研究者情報'}</span>
                         <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -539,7 +534,7 @@ export default function LabsPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedLab(lab)}
-                    className="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-[#a94448] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    className="w-full py-1.5 text-xs font-semibold text-subtle hover:text-action flex items-center justify-center gap-1 transition-colors cursor-pointer"
                   >
                     <span>すべてのリンク・詳細を見る</span>
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -554,18 +549,18 @@ export default function LabsPage() {
 
         {/* 検索結果ゼロの場合 */}
         {filteredLabs.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-2xl border border-dashed border-slate-300">
-            <svg className="w-14 h-14 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-3xl">
+            <svg className="w-14 h-14 text-black/15 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <h3 className="text-lg font-bold text-slate-700 mb-1">条件に一致する研究室が見つかりませんでした</h3>
-            <p className="text-slate-500 text-sm">
+            <h3 className="text-lg font-bold text-ink/80 mb-1">条件に一致する研究室が見つかりませんでした</h3>
+            <p className="text-subtle text-sm">
               検索キーワードや絞り込み条件を変更してお試しください。
             </p>
             <button 
               type="button"
               onClick={resetFilters}
-              className="mt-5 px-5 py-2.5 bg-[#a94448] text-white text-sm rounded-xl font-bold hover:bg-[#8a373a] transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 bg-action text-white text-sm rounded-full font-medium hover:bg-action-dark transition-colors cursor-pointer"
             >
               すべての条件をクリア
             </button>
@@ -576,27 +571,26 @@ export default function LabsPage() {
       {/* 研究室詳細ポップアップ（モーダル） */}
       {selectedLab && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
           onClick={() => setSelectedLab(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150"
+            className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-2 w-full bg-gradient-to-r from-[#a94448] to-[#cf6569]" />
             <div className="p-6 md:p-8">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 mb-2">
+                  <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-mist text-ink/70 mb-2">
                     千葉工業大学 認知情報科学科
                   </span>
-                  <h2 className="text-2xl font-extrabold text-slate-800">
+                  <h2 className="text-3xl font-bold tracking-tight text-ink">
                     {selectedLab.labName}
                   </h2>
-                  <p className="text-slate-600 font-semibold mt-1">
+                  <p className="text-subtle font-semibold mt-1">
                     担当：{selectedLab.professor}
                     {selectedLab.professorKana && (
-                      <span className="text-xs text-slate-500 font-normal ml-1">
+                      <span className="text-xs text-subtle font-normal ml-1">
                         （{selectedLab.professorKana}）
                       </span>
                     )}
@@ -607,7 +601,7 @@ export default function LabsPage() {
                   type="button"
                   onClick={() => setSelectedLab(null)}
                   aria-label="閉じる"
-                  className="p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="p-2 rounded-full text-subtle/70 hover:text-subtle hover:bg-mist transition-colors cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -620,7 +614,7 @@ export default function LabsPage() {
                 {selectedLab.fields.map(field => (
                   <span
                     key={field}
-                    className="text-xs px-3 py-1 rounded-md font-semibold bg-[#a94448]/10 text-[#a94448] border border-[#a94448]/20"
+                    className="text-xs px-3 py-1 rounded-full font-medium bg-action/10 text-action"
                   >
                     #{field}
                   </span>
@@ -628,45 +622,45 @@ export default function LabsPage() {
               </div>
 
               {/* 研究内容 */}
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-4">
-                <h3 className="text-xs font-bold text-slate-500 mb-1.5">研究概要</h3>
-                <p className="text-slate-700 text-sm leading-7">
+              <div className="bg-mist rounded-2xl p-5 mb-4">
+                <h3 className="text-xs font-bold text-subtle mb-1.5">研究概要</h3>
+                <p className="text-ink/80 text-sm leading-7">
                   {selectedLab.description}
                 </p>
               </div>
 
               {/* オフィスアワー・連絡先情報 */}
               {selectedLab.officeHour && (
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6">
-                  <h3 className="text-xs font-bold text-[#a94448] mb-2.5 flex items-center gap-1.5">
+                <div className="bg-mist rounded-2xl p-5 mb-6">
+                  <h3 className="text-xs font-bold text-action mb-2.5 flex items-center gap-1.5">
                     <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>オフィスアワー・連絡先</span>
                   </h3>
-                  <dl className="space-y-2 text-sm text-slate-700">
+                  <dl className="space-y-2 text-sm text-ink/80">
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                      <dt className="text-xs font-bold text-slate-500 sm:w-20 shrink-0 pt-0.5">曜日・時間</dt>
-                      <dd className="font-semibold text-slate-800">{selectedLab.officeHour.schedule}</dd>
+                      <dt className="text-xs font-bold text-subtle sm:w-20 shrink-0 pt-0.5">曜日・時間</dt>
+                      <dd className="font-semibold text-ink">{selectedLab.officeHour.schedule}</dd>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                      <dt className="text-xs font-bold text-slate-500 sm:w-20 shrink-0 pt-0.5">場所</dt>
+                      <dt className="text-xs font-bold text-subtle sm:w-20 shrink-0 pt-0.5">場所</dt>
                       <dd>{selectedLab.officeHour.location}</dd>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                      <dt className="text-xs font-bold text-slate-500 sm:w-20 shrink-0 pt-0.5">メール</dt>
+                      <dt className="text-xs font-bold text-subtle sm:w-20 shrink-0 pt-0.5">メール</dt>
                       <dd className="break-all">
                         <a
                           href={`mailto:${selectedLab.officeHour.email}`}
-                          className="text-[#a94448] hover:underline font-medium"
+                          className="text-action hover:underline font-medium"
                         >
                           {selectedLab.officeHour.email}
                         </a>
                       </dd>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                      <dt className="text-xs font-bold text-slate-500 sm:w-20 shrink-0 pt-0.5">備考</dt>
-                      <dd className="text-slate-600 leading-relaxed">{selectedLab.officeHour.note}</dd>
+                      <dt className="text-xs font-bold text-subtle sm:w-20 shrink-0 pt-0.5">備考</dt>
+                      <dd className="text-subtle leading-relaxed">{selectedLab.officeHour.note}</dd>
                     </div>
                   </dl>
                 </div>
@@ -674,14 +668,14 @@ export default function LabsPage() {
 
               {/* 外部サイトへのリンク一覧 */}
               <div className="space-y-2.5">
-                <h3 className="text-xs font-bold text-slate-500 mb-2">関連サイトへアクセス</h3>
+                <h3 className="text-xs font-bold text-subtle mb-2">関連サイトへアクセス</h3>
 
                 {selectedLab.labUrl && (
                   <a
                     href={selectedLab.labUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#a94448] text-white hover:bg-[#8a373a] transition-colors shadow-xs"
+                    className="w-full flex items-center justify-between px-5 py-3 rounded-full font-medium text-sm bg-action text-white hover:bg-action-dark transition-colors"
                   >
                     <span>研究室Webサイトを開く</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -694,7 +688,7 @@ export default function LabsPage() {
                   href={selectedLab.detailUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-slate-800 text-white hover:bg-slate-700 transition-colors"
+                  className="w-full flex items-center justify-between px-5 py-3 rounded-full font-medium text-sm bg-action/10 text-action hover:bg-action hover:text-white transition-colors"
                 >
                   <span>学科公式 教員紹介（詳細サイト）を開く</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -707,10 +701,10 @@ export default function LabsPage() {
                     href={selectedLab.researchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                    className="w-full flex items-center justify-between px-5 py-3 rounded-full font-medium text-sm bg-mist text-ink/80 hover:bg-black/10 transition-colors"
                   >
                     <span>研究者情報（{selectedLab.researchUrlLabel || '外部サイト'}）を開く</span>
-                    <svg className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
@@ -721,7 +715,7 @@ export default function LabsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedLab(null)}
-                  className="px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-800 cursor-pointer"
+                  className="px-4 py-2 text-sm font-bold text-subtle hover:text-ink cursor-pointer"
                 >
                   閉じる
                 </button>

@@ -74,57 +74,54 @@ const linkData: CategorySection[] = [
 
 export default function LinksPage() {
   return (
-    <main className="min-h-screen bg-white text-zinc-900 py-20 px-6 sm:px-12 lg:px-20 font-sans antialiased">
+    <main className="min-h-screen bg-mist text-ink py-12 px-5 md:py-20">
       <div className="max-w-2xl mx-auto">
         
         {/* Apple風ヘッダー */}
-        <div className="text-center mb-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-3">
-            CIT-LINK DIRECTORY
-          </p>
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-zinc-900 mb-4">
-            Links.
+        <div className="text-center mb-16">
+          <h1 className="headline text-5xl md:text-6xl mb-4">
+            リンク集。
           </h1>
-          <p className="text-zinc-500 text-base sm:text-lg font-normal tracking-wide max-w-md mx-auto">
+          <p className="text-subtle text-xl leading-relaxed max-w-md mx-auto">
             学内インフラと、キャンパスライフをスムーズにするためのリンク集。
           </p>
         </div>
 
         {/* カテゴリごとのリスト */}
-        <div className="space-y-16">
+        <div className="space-y-12">
           {linkData.map((section, index) => (
             <section key={index}>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-6 px-1">
+              <h2 className="text-sm font-semibold text-subtle mb-3 px-5">
                 {section.category}
               </h2>
               
-              <div className="bg-zinc-50 rounded-2xl border border-zinc-100 overflow-hidden shadow-sm divide-y divide-zinc-100">
+              <div className="bg-white rounded-3xl overflow-hidden divide-y divide-black/5">
                 {section.items.map((item, itemIdx) => (
                   <a
                     key={itemIdx}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block p-6 transition-all duration-200 hover:bg-zinc-100/80"
+                    className="group block px-6 py-5 transition-all duration-200 hover:bg-mist/70"
                   >
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-base font-medium text-zinc-900 group-hover:text-blue-600 transition-colors">
+                          <span className="text-[17px] font-medium text-ink group-hover:text-action transition-colors">
                             {item.title}
                           </span>
                           {item.badge && (
-                            <span className="text-[10px] font-medium uppercase tracking-wider bg-zinc-200/60 text-zinc-600 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-medium uppercase tracking-wider bg-action/10 text-action px-2 py-0.5 rounded-full">
                               {item.badge}
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-zinc-500 font-normal">
+                        <p className="text-sm text-subtle font-normal">
                           {item.description}
                         </p>
                       </div>
 
-                      <div className="text-zinc-300 group-hover:text-zinc-600 group-hover:translate-x-0.5 transition-all pl-4">
+                      <div className="text-black/20 group-hover:text-action group-hover:translate-x-0.5 transition-all pl-4">
                         <svg
                           className="w-5 h-5"
                           fill="none"
@@ -145,11 +142,6 @@ export default function LinksPage() {
               </div>
             </section>
           ))}
-        </div>
-
-        {/* フッター */}
-        <div className="mt-24 text-center text-xs text-zinc-400 tracking-wider">
-          Chiba Institute of Technology — Student Community
         </div>
 
       </div>

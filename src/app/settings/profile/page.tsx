@@ -78,29 +78,29 @@ export default function ProfileSettingsPage() {
   };
 
   if (loading) {
-    return <div className="text-sm text-zinc-400">読み込み中...</div>;
+    return <div className="text-sm text-subtle">読み込み中...</div>;
   }
 
   return (
     <form onSubmit={handleUpdate} className="space-y-6">
       <div>
-        <h2 className="text-base font-semibold text-zinc-900 mb-1">プロフィール公開情報</h2>
-        <p className="text-xs text-zinc-500 mb-6">他の学生に公開されるあなたの情報を編集します。</p>
+        <h2 className="text-base font-semibold text-ink mb-1">プロフィール公開情報</h2>
+        <p className="text-xs text-subtle mb-6">他の学生に公開されるあなたの情報を編集します。</p>
       </div>
 
       {message && (
-        <div className="p-3 bg-zinc-900 text-white text-xs rounded-xl font-medium">
+        <div className="p-3 bg-action text-white text-xs rounded-xl font-medium">
           {message}
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-medium text-zinc-600 mb-1.5">表示名</label>
+        <label className="block text-xs font-medium text-subtle mb-1.5">表示名</label>
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+          className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-action/20"
           placeholder="例：千葉 太郎"
           required
         />
@@ -108,11 +108,11 @@ export default function ProfileSettingsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-medium text-zinc-600 mb-1.5">学年</label>
+          <label className="block text-xs font-medium text-subtle mb-1.5">学年</label>
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+            className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-action/20"
           >
             <option value="学部1年">学部1年</option>
             <option value="学部2年">学部2年</option>
@@ -126,35 +126,35 @@ export default function ProfileSettingsPage() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-zinc-600 mb-1.5">学部・学科</label>
+          <label className="block text-xs font-medium text-subtle mb-1.5">学部・学科</label>
           <input
             type="text"
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
-            className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+            className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-action/20"
             placeholder="例：情報工学科"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-zinc-600 mb-1.5">興味・関心 / スキル（カンマ区切り）</label>
+        <label className="block text-xs font-medium text-subtle mb-1.5">興味・関心 / スキル（カンマ区切り）</label>
         <input
           type="text"
           value={interests}
           onChange={(e) => setInterests(e.target.value)}
-          className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+          className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-action/20"
           placeholder="例：React, Python, バンド"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-zinc-600 mb-1.5">自己紹介</label>
+        <label className="block text-xs font-medium text-subtle mb-1.5">自己紹介</label>
         <textarea
           value={bio}
           onChange={(e) => setBio(e.target.value)}
           rows={3}
-          className="w-full px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 resize-none"
+          className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-action/20 resize-none"
           placeholder="自由に書いてね！"
         />
       </div>
@@ -163,7 +163,7 @@ export default function ProfileSettingsPage() {
         <button
           type="submit"
           disabled={updating}
-          className="px-6 py-2.5 bg-[#a94448] text-white text-xs font-medium uppercase tracking-wider rounded-xl hover:opacity-95 transition-opacity shadow-sm"
+          className="px-6 py-2.5 bg-action text-white text-sm rounded-full hover:bg-action-dark transition-colors"
         >
           {updating ? '保存中...' : '変更を保存'}
         </button>
