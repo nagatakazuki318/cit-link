@@ -38,7 +38,7 @@ export default function AccountSettingsPage() {
           disabled
           className="w-full px-4 py-2.5 bg-mist rounded-xl text-sm text-subtle cursor-not-allowed"
         />
-        <p className="mt-1 text-[11px] text-subtle">※大学ドメイン（@chibatech.ac.jp）のアカウントです。</p>
+        <p className="mt-1 text-xs text-subtle">※大学ドメイン（@chibatech.ac.jp）のアカウントです。</p>
       </div>
 
       <div className="pt-6 border-t border-black/5">
@@ -46,7 +46,7 @@ export default function AccountSettingsPage() {
         <p className="text-xs text-subtle mb-4">このデバイスでのセッションを終了します。</p>
         <button
           onClick={handleLogout}
-          className="px-5 py-2.5 bg-mist text-red-600 text-sm font-medium rounded-full hover:bg-red-50 transition-colors"
+          className="px-5 py-2.5 bg-mist text-action text-sm font-medium rounded-full hover:bg-action/10 transition-colors"
         >
           ログアウトする
         </button>

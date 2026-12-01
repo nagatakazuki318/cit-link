@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 
 // スライドの写真。写真を増やすときは public/images/ に置いて、ここに1行足す。
 // position は写真のどこを見せるか、label は下に出る説明。
+// 学生の写真2枚は Unsplash の無料写真（Unsplash License：クレジット表記は不要）。
+//   students-steps.jpg  … https://unsplash.com/photos/u_Jg3Wv7h4M
+//   students-laptop.jpg … https://unsplash.com/photos/2FPjlAyMQTA
 const SLIDES = [
+  { src: "/images/students-steps.jpg", position: "center 40%", label: "学生生活" },
+  { src: "/images/students-laptop.jpg", position: "center 65%", label: "勉強" },
   { src: "/images/hero.jpg", position: "center", label: "キャンパス" },
-  { src: "/images/hero.jpg", position: "right top", label: "研究室" },
-  { src: "/images/hero.jpg", position: "left bottom", label: "学生生活" },
 ];
 
 const INTERVAL = 6000;
@@ -65,7 +69,7 @@ export default function HeroSlideshow() {
           aria-label={paused ? "スライドショーを再生" : "スライドショーを一時停止"}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-sm text-ink/80 transition hover:bg-black/10"
         >
-          {paused ? "▶" : "❚❚"}
+          {paused ? <Play aria-hidden="true" className="h-4 w-4 translate-x-px" fill="currentColor" /> : <Pause aria-hidden="true" className="h-4 w-4" fill="currentColor" />}
         </button>
       </div>
     </div>

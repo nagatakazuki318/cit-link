@@ -7,6 +7,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -86,6 +87,21 @@ export default function RootLayout({
         </div>
 
         {!isAuthPage && <Footer />}
+
+        {/* 投稿や保存のあとに、画面の下に小さく出る通知 */}
+        <Toaster
+          position="bottom-center"
+          toastOptions={{
+            style: {
+              fontFamily: "var(--font-sans)",
+              borderRadius: "16px",
+              background: "var(--color-ink)",
+              color: "#fff",
+              border: "none",
+              padding: "14px 18px",
+            },
+          }}
+        />
       </body>
     </html>
   );

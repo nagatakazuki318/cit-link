@@ -6,4 +6,4 @@ export const SCROLLER =
 
 // カード1枚の形。赤い背景の上に、半透明の白いすりガラスで重ねる。
 export const CARD =
-  "group relative flex h-[420px] w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] bg-white/10 p-8 text-white ring-1 ring-white/15 backdrop-blur transition duration-500 hover:bg-white/15 md:w-[340px]";
+  "group relative flex h-[340px] w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] bg-white/10 p-8 text-white ring-1 ring-white/15 backdrop-blur transition duration-500 hover:bg-white/15 md:w-[340px]";

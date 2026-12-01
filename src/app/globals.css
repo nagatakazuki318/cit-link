@@ -49,3 +49,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-rise-in { animation: none; }
 }
+
+/* 入力欄の例文は、読める濃さの灰色にする（初期設定の薄い灰色だと読みにくい） */
+@layer base {
+  input::placeholder, textarea::placeholder { color: var(--color-subtle); opacity: 1; }
+}

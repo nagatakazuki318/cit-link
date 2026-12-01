@@ -111,7 +111,7 @@ export default function LinksPage() {
                             {item.title}
                           </span>
                           {item.badge && (
-                            <span className="text-[10px] font-medium uppercase tracking-wider bg-action/10 text-action px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-medium uppercase tracking-wider bg-action/10 text-action px-2 py-0.5 rounded-full">
                               {item.badge}
                             </span>
                           )}
