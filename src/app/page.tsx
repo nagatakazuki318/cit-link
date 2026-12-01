@@ -5,12 +5,13 @@ import HeroSlideshow from "../components/HeroSlideshow";
 import { CARD, SCROLLER } from "../components/cardStyles";
 import {
   CalendarDays, ClipboardList, FlaskConical, MessageCircleQuestion,
-  Microscope, PartyPopper, Users,
+  MessagesSquare, Microscope, NotebookPen, PartyPopper, Users,
 } from "lucide-react";
 
-// 新着情報と授業評価の下に置く、ほかのページへの大きなタイル。dark は赤いタイル。
-// 掲示板と授業評価は上のセクションで紹介しているので、ここには入れない。
+// 「CIT LINKでできること」の大きなタイル。dark は赤いタイル。
 const FEATURES = [
+  { href: "/board", icon: MessagesSquare, title: "掲示板", text: "質問・アンケート・実験協力・メンバー募集を、学年を越えて。", cta: "掲示板を見る", dark: true },
+  { href: "/reviews", icon: NotebookPen, title: "授業評価", text: "先輩たちが残した、授業の難易度と負担。", cta: "授業評価を見る", dark: false },
   { href: "/calendar", icon: CalendarDays, title: "カレンダー", text: "オフィスアワーやイベントの予定を、ひと目で。", cta: "予定を見る", dark: false },
   { href: "/labs", icon: Microscope, title: "研究室・教授", text: "認知情報科学科の研究室と、教授の研究。", cta: "研究室を見る", dark: true },
 ];
@@ -105,7 +106,7 @@ export default function Home() {
       </section>
 
 
-      {/* カレンダーと研究室：灰色と赤のタイルを並べる。上のメニューと同じ行き先なので、高さは控えめに */}
+      {/* CIT LINKでできること：赤と灰色のタイルを交互に。上のメニューと同じ行き先なので、高さは控えめに */}
       <section className="bg-white p-3">
         <div className="grid gap-3 md:grid-cols-2">
           {FEATURES.map((f) => (
