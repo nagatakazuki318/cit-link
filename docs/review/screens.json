@@ -4,15 +4,24 @@
   "name": "トップページ",
   "group": "ホーム",
   "what": "ログイン後に最初に見る画面",
-  "file": "screens/v/top-1.jpg",
+  "file": "screens/v/top-2.jpg",
   "versions": [
    {
     "v": 1,
     "label": "初回撮影",
     "at": "2026-12-01T03:19:00Z",
     "file": "screens/v/top-1.jpg"
+   },
+   {
+    "v": 2,
+    "label": "スライドショーと色分け",
+    "at": "2026-12-01T03:26:00Z",
+    "file": "screens/v/top-2.jpg",
+    "clip": "screens/v/top-2.mp4",
+    "what": "写真のスライドショー、大きな見出し、色と大きさの違うタイル、暗い背景の掲示板セクションに変更"
    }
-  ]
+  ],
+  "clip": "screens/v/top-2.mp4"
  },
  {
   "id": "reviews",
