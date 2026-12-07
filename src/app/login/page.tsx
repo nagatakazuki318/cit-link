@@ -109,17 +109,17 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900 flex items-center justify-center px-6 py-10 font-sans">
-      <div className="max-w-md w-full bg-zinc-50 border border-zinc-100 rounded-2xl p-6 sm:p-8 shadow-sm">
-        <p className="text-xs font-semibold tracking-widest text-zinc-400 mb-2">
-          CIT-LINK
+    <main className="min-h-screen bg-mist text-ink flex items-center justify-center px-5 py-12">
+      <div className="max-w-md w-full bg-white rounded-3xl p-7 sm:p-10">
+        <p className="text-center text-lg font-semibold tracking-tight mb-6">
+          CIT LINK<span className="text-[#a94448]">.</span>
         </p>
 
-        <h1 className="text-2xl font-semibold mb-4">
-          ログイン
+        <h1 className="headline text-center text-4xl mb-4">
+          ログイン。
         </h1>
 
-        <p className="text-sm text-zinc-600 mb-6">
+        <p className="text-center text-[15px] leading-relaxed text-subtle mb-8">
           大学のGoogleアカウント（@chibatech.ac.jp）で
           ログインしてください。
           初めての方も同じボタンから登録できます。
@@ -127,7 +127,7 @@ export default function LoginPage() {
 
         <section
           aria-labelledby="terms-heading"
-          className="mb-4 rounded-xl border border-zinc-200 bg-white p-4"
+          className="mb-5 rounded-2xl bg-mist p-5"
         >
           <h2
             id="terms-heading"
@@ -140,7 +140,7 @@ export default function LoginPage() {
             tabIndex={0}
             role="region"
             aria-labelledby="terms-heading"
-            className="max-h-64 overflow-y-auto rounded text-xs leading-6 text-zinc-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a94448]"
+            className="max-h-64 overflow-y-auto rounded text-xs leading-6 text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-action"
           >
             <p className="whitespace-pre-wrap break-words">
               {TERMS_TEXT}
@@ -148,20 +148,20 @@ export default function LoginPage() {
 
             <a
               href="mailto:s25g2138bj@chibatech.ac.jp"
-              className="break-all underline text-zinc-900"
+              className="break-all text-action hover:underline"
             >
               s25g2138bj@chibatech.ac.jp
             </a>
           </div>
         </section>
 
-        <label className="mb-6 flex items-start gap-3 text-sm text-zinc-700">
+        <label className="mb-6 flex items-start gap-3 text-sm text-ink/80">
           <input
             type="checkbox"
             checked={agreed}
             onChange={(e) => setAgreed(e.target.checked)}
             disabled={loading}
-            className="mt-1 h-4 w-4 shrink-0 accent-[#a94448]"
+            className="mt-1 h-4 w-4 shrink-0 accent-action"
           />
           <span>利用規約を確認し、同意します。</span>
         </label>
@@ -169,7 +169,7 @@ export default function LoginPage() {
         {errorMsg && (
           <p
             role="alert"
-            className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg"
+            className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-700"
           >
             {errorMsg}
           </p>
@@ -180,7 +180,7 @@ export default function LoginPage() {
           onClick={handleGoogleLogin}
           disabled={loading || !agreed}
           aria-busy={loading}
-          className="w-full py-3 bg-[#a94448] text-white text-sm font-medium rounded-xl hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full rounded-full bg-action py-3.5 text-[15px] text-white transition hover:bg-action-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading
             ? 'Googleへ移動中…'

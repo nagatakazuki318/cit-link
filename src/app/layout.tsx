@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AuthGate from "@/components/AuthGate";
+import { Toaster } from "sonner";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -64,6 +65,21 @@ export default function RootLayout({
     <html lang="ja">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-zinc-900 flex flex-col min-h-screen`}>
         <AuthGate>{children}</AuthGate>
+
+        {/* 投稿や保存のあとに、画面の下に小さく出る通知 */}
+        <Toaster
+          position="bottom-center"
+          toastOptions={{
+            style: {
+              fontFamily: "var(--font-sans)",
+              borderRadius: "16px",
+              background: "var(--color-ink)",
+              color: "#fff",
+              border: "none",
+              padding: "14px 18px",
+            },
+          }}
+        />
       </body>
     </html>
   );

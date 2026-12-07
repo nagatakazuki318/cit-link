@@ -1,35 +1,30 @@
 import Link from 'next/link';
 
+const NAV = [
+  { href: '/board', label: '掲示板' },
+  { href: '/reviews', label: '授業評価' },
+  { href: '/calendar', label: 'カレンダー' },
+  { href: '/labs', label: '研究室・教授' },
+  { href: '/links', label: 'リンク' },
+  { href: '/settings', label: '設定' },
+];
+
 export default function Header() {
   return (
-    <header className="bg-[#a94448] text-white sticky top-0 z-50 shadow-sm">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        
-        {/* ロゴ / サイト名（text-zinc-900 を text-white に変更） */}
-        <Link href="/" className="text-lg font-semibold tracking-tight text-white hover:opacity-80 transition-opacity">
-          CIT LINK<span className="text-red-200"> .</span>
+    // 半透明のすりガラスのバー。下の内容がうっすら透ける
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-white/75 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-6 px-4 sm:px-6">
+
+        <Link href="/" className="shrink-0 text-[15px] font-semibold tracking-tight text-ink transition-opacity hover:opacity-70">
+          CIT LINK<span className="text-[#a94448]">.</span>
         </Link>
 
-        {/* ナビゲーションメニュー（text-zinc-600 を削除し、親の white を継承） */}
-        <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/board" className="hover:text-red-100 transition-colors">
-            掲示板
-          </Link>
-          <Link href="/reviews" className="transition hover:text-red-100">
-            授業評価
-          </Link>
-          <Link href="/calendar" className="hover:text-red-100 transition-colors">
-            カレンダー
-          </Link>
-          <Link href="/labs" className="hover:text-red-100 transition-colors">
-            研究室・教授
-          </Link>
-          <Link href="/links" className="hover:text-red-100 transition-colors">
-            リンク
-          </Link>
-          <Link href="/settings" className="transition hover:text-red-100">
-            設定
-          </Link>
+        <nav className="no-scrollbar flex items-center gap-5 overflow-x-auto text-xs text-ink/80 sm:gap-8">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} className="shrink-0 transition-colors hover:text-ink">
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>
